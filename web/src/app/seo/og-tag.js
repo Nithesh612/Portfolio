@@ -1,5 +1,8 @@
 export const siteMetadata = {
     metadataBase: new URL("https://nithesh-kumar.vercel.app/"),
+    alternates: {
+        canonical: "/",
+    },
     title: "Nithesh Kumar R | Python Full Stack Developer & AI",
     description:
         "Nithesh Kumar R - MCA - Personal Portfolio & Python Full Stack Developer & AI. Fully responsive, creative design.",
