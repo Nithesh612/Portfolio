@@ -73,9 +73,9 @@ const SendIcon = ({ size = 15, color = "currentColor" }) => (
 
 // Comprehensive portfolio knowledge base for Nithesh Kumar R (Clean formatted text)
 const KNOWLEDGE_BASE = {
-    about: `**Nithesh Kumar R** is a passionate **Full Stack Developer & AI** with a **Master of Computer Applications (MCA)** degree. 
+    about: `**Nithesh Kumar R** is a passionate **Python Full Stack Developer & AI** with a **Master of Computer Applications (MCA)** degree. 
 
-He specializes in building modern, high-performance web applications, interactive 3D/GSAP experiences, and scalable full-stack architectures.`,
+He specializes in building modern, high-performance web applications, Python/Node.js backends, interactive 3D/GSAP experiences, and AI-powered workflows.`,
 
     skills: `**Nithesh's Core Tech Stack & Skills:**
 • **Frontend:** React.js, Next.js (App Router), TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap
@@ -86,16 +86,12 @@ He specializes in building modern, high-performance web applications, interactiv
 
     projects: `**Featured Projects by Nithesh:**
 
-1. **Thunder** — High-Performance Gaming Gear & Hardware E-Commerce Platform
-   • *Tech:* React, TypeScript, Next.js, Tailwind CSS, Framer Motion
-   • Dynamic product catalog (100+ items), persistent cart, real-time filters.
-   • [Live Demo](https://nithesh612.github.io/E-Commerce-clone/) | [GitHub](https://github.com/nithesh612/E-Commerce-clone)
+1. **Nexio Hub** — Central Bookmarks, AI Tools & Creative Assets Hub
+   • *Tech:* Next.js, React, Tailwind CSS, Node.js, MongoDB, Vercel
+   • Curated AI tools, design inspirations, and real-time searchable directory.
+   • [Live Demo](https://nexio-hub.vercel.app/) | [GitHub](https://github.com/Nithesh612/Nexio)
 
-2. **BookShelf** — Full-Stack Library & Book Inventory Management System
-   • *Tech:* Next.js, React, TypeScript, Bootstrap, Node.js
-   • Real-time borrow & return tracking, full CRUD inventory, dynamic author indexing.
-
-3. **Interactive 3D Portfolio**
+2. **Interactive 3D Portfolio**
    • *Tech:* Next.js 16, Three.js, GSAP, Framer Motion, Tailwind CSS
    • Fluid smooth scrolling, interactive physics badges, and custom aesthetic theme.`,
 
@@ -151,8 +147,8 @@ function getBotResponse(userText) {
         return `Hello! I'm **Nithesh's Portfolio AI Assistant**!
 
 I can help you explore Nithesh's:
-• **Projects** (Thunder E-Commerce, BookShelf, Portfolio)
-• **Skills & Tech Stack** (Next.js, React, Node, Python, Three.js)
+• **Projects** (Nexio Hub, Interactive 3D Portfolio)
+• **Skills & Tech Stack** (Python, Next.js, React, Node.js, MongoDB)
 • **Education** (MCA)
 • **Contact info & hiring availability**
 
@@ -162,8 +158,7 @@ What would you like to know?`;
     if (
         lower.includes("project") ||
         lower.includes("work") ||
-        lower.includes("thunder") ||
-        lower.includes("bookshelf") ||
+        lower.includes("nexio") ||
         lower.includes("portfolio") ||
         lower.includes("showcase")
     ) {

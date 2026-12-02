@@ -5,106 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 
 const projectData = {
-    bookshelf: {
-        id: "bookshelf",
-        title: "BookShelf — Management System",
-        category: "Full Stack Development",
-        tagline: "A comprehensive, full-stack book cataloging and inventory management system designed for speed, organization, and effortless reading tracking.",
-        logo: "B",
-        banner: "/assets/thumbs/Book-management-system.png",
-        gallery: [
-            "/assets/thumbs/Book-management-system.png",
-            "/assets/thumbs/BMS/image.png"
-        ],
-        preview: "https://book-management-system-r1.vercel.app/",
-        github: "https://github.com/nithesh612/book-management-system",
-        role: "Lead Full Stack Developer",
-        timeline: "2025 - 2026",
-        status: "🟢 Live in Production",
-        overview: "BookShelf is an end-to-end full-stack web application designed to help avid readers, students, and librarians catalog and manage reading lists and book inventories. Built with Next.js for server-rendered performance and Bootstrap for responsive layouts, it provides real-time state management, instant search, genre filtering, and tracking metrics.",
-        challenge: "Traditional spreadsheet tracking or generic note apps lack interactive visual status indicators, automated categorization, and responsive multi-device accessibility needed for fast book inventory lookup.",
-        solution: "Developed an intuitive, modular web dashboard featuring real-time CRUD operations, multi-parameter search algorithms, categorized reading status shelves (To-Read, In-Progress, Completed), and optimized client-server state handling.",
-        features: [
-            {
-                title: "Full CRUD Inventory Management",
-                desc: "Add, edit, view, and remove books with comprehensive metadata including title, author, genre, year, and cover preview."
-            },
-            {
-                title: "Dynamic Filter & Instant Search",
-                desc: "High-speed client-side search across titles and authors with instant genre and reading status filters."
-            },
-            {
-                title: "Reading Status Tracking",
-                desc: "Interactive status toggles allowing users to organize books into Wishlist, Reading, and Completed collections."
-            },
-            {
-                title: "100% Responsive & Optimized UI",
-                desc: "Adaptive UI layout optimized for desktop, tablet, and mobile devices with fast Next.js page transitions."
-            }
-        ],
-        stack: [
-            { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/FFFFFF", color: "#FFFFFF" },
-            { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB", color: "#61DAFB" },
-            { name: "Bootstrap", icon: "https://cdn.simpleicons.org/bootstrap/7952B3", color: "#7952B3" },
-            { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript/F7DF1E", color: "#F7DF1E" },
-            { name: "CSS3", icon: "https://cdn.simpleicons.org/css/1572B6", color: "#1572B6" },
-            { name: "HTML5", icon: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
-            { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/FFFFFF", color: "#FFFFFF" },
-            { name: "Git", icon: "https://cdn.simpleicons.org/git/F05032", color: "#F05032" }
-        ],
-        nextProject: {
-            id: "thunder",
-            title: "Thunder E-Commerce"
-        }
-    },
-    thunder: {
-        id: "thunder",
-        title: "Thunder E-Commerce",
-        category: "Web Development",
-        tagline: "An immersive, modern e-commerce platform engineered for premium gaming gear with interactive product showcases and dynamic cart checkout.",
-        logo: "T",
-        banner: "/assets/thumbs/ecommerce-thumb.png",
-        gallery: [
-            "/assets/thumbs/ecommerce-thumb.png"
-        ],
-        preview: "https://nithesh612.github.io/E-Commerce-clone/",
-        github: "https://github.com/nithesh612/E-Commerce-clone",
-        role: "Frontend & UI Developer",
-        timeline: "2024 - 2025",
-        status: "🟢 Live on GitHub Pages",
-        overview: "Thunder E-Commerce is a high-octane gaming equipment storefront engineered with modern HTML5, CSS3, and JavaScript. Featuring sleek dark-mode aesthetics, dynamic catalog filters, interactive product showcases, and modular cart state management.",
-        challenge: "Creating a visually striking, high-performance shopping interface without relying on heavy bloated frameworks, ensuring sub-second load times and silky-smooth micro-animations.",
-        solution: "Engineered a lightweight custom architecture using vanilla ES6+ JavaScript, CSS grid/flexbox layouts, responsive image loading, and client-side storage for persistent cart items.",
-        features: [
-            {
-                title: "Immersive Gaming Aesthetic",
-                desc: "Cyberpunk and dark-themed visual design tailored specifically for gaming gear, keyboards, mice, and audio peripherals."
-            },
-            {
-                title: "Dynamic Product Filtering",
-                desc: "Instant categorization by gaming gear type with real-time price sorting and stock indicators."
-            },
-            {
-                title: "Interactive Cart & Checkout Flow",
-                desc: "Persistent shopping cart with live quantity counters, subtotal calculations, and responsive modal summaries."
-            },
-            {
-                title: "Ultra-Fast Performance",
-                desc: "Zero-dependency lightweight frontend achieving near-perfect Lighthouse performance and responsiveness scores."
-            }
-        ],
-        stack: [
-            { name: "HTML5", icon: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
-            { name: "CSS3", icon: "https://cdn.simpleicons.org/css/1572B6", color: "#1572B6" },
-            { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript/F7DF1E", color: "#F7DF1E" },
-            { name: "GitHub Pages", icon: "https://cdn.simpleicons.org/github/FFFFFF", color: "#FFFFFF" },
-            { name: "Git", icon: "https://cdn.simpleicons.org/git/F05032", color: "#F05032" }
-        ],
-        nextProject: {
-            id: "nexio-hub",
-            title: "Nexio Hub"
-        }
-    },
     "nexio-hub": {
         id: "nexio-hub",
         title: "Nexio Hub",
@@ -459,7 +359,7 @@ function ProjectDetailContent({ slug }) {
                     </div>
                     <div>
                         <div style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "#6b7280", marginBottom: "6px" }}>Deployment</div>
-                        <div style={{ fontSize: "15px", fontWeight: 600, color: "#ffffff" }}>{project.id === "bookshelf" ? "Vercel Platform" : "GitHub Pages"}</div>
+                        <div style={{ fontSize: "15px", fontWeight: 600, color: "#ffffff" }}>Vercel Platform</div>
                     </div>
                     <div>
                         <div style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "#6b7280", marginBottom: "6px" }}>Source Code</div>
