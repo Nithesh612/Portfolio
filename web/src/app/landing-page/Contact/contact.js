@@ -274,7 +274,7 @@ export default function Contact() {
 
               {/* Animated Social Login Icons */}
               <div className="social-login-icons" style={{ marginTop: "10px" }}>
-                {/* 1. X (Twitter) */}
+                {/* 1. X (Twitter)
                 <a href="https://x.com/" target="_blank" rel="noopener noreferrer" className="socialcontainer" aria-label="X (Twitter)">
                   <div className="icon social-icon-1-1">
                     <svg viewBox="0 0 512 512" height="1.7em" xmlns="http://www.w3.org/2000/svg" className="svgIcontwit" fill="white">
@@ -287,6 +287,7 @@ export default function Contact() {
                     </svg>
                   </div>
                 </a>
+                */}
 
                 {/* 2. Instagram */}
                 <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" className="socialcontainer" aria-label="Instagram">
@@ -302,7 +303,7 @@ export default function Contact() {
                   </div>
                 </a>
 
-                {/* 3. WhatsApp */}
+                {/* 3. WhatsApp
                 <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="socialcontainer" aria-label="WhatsApp">
                   <div className="icon social-icon-3-3">
                     <svg viewBox="0 0 448 512" fill="white" height="1.6em" xmlns="http://www.w3.org/2000/svg">
@@ -315,6 +316,7 @@ export default function Contact() {
                     </svg>
                   </div>
                 </a>
+                */}
 
                 {/* 4. GitHub */}
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="socialcontainer" aria-label="GitHub">
