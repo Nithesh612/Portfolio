@@ -673,11 +673,17 @@ export default function Chatbot() {
 
                             {/* Chat Message Scrollable Feed */}
                             <div
+                                data-lenis-prevent
+                                data-lenis-prevent-wheel
+                                data-lenis-prevent-touch
                                 style={{
                                     flex: 1,
+                                    minHeight: 0,
                                     padding: "14px 16px",
                                     background: "#ffffff",
                                     overflowY: "auto",
+                                    overscrollBehavior: "contain",
+                                    WebkitOverflowScrolling: "touch",
                                     display: "flex",
                                     flexDirection: "column",
                                     gap: "12px",
