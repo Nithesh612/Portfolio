@@ -47,7 +47,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="footer-three-area pt-120 tw-pb-10 position-relative z-1"
+      className="footer-three-area pt-120 tw-pb-4 position-relative z-1"
       style={{
         backgroundImage: "url('/assets/shapes/footer-three-bg-shape.png')",
         backgroundRepeat: "no-repeat",
@@ -182,7 +182,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="row justify-content-between pb-120" style={{ rowGap: "clamp(80px, 12vw, 120px)" }}>
+        <div className="row justify-content-between pb-40" style={{ rowGap: "clamp(50px, 8vw, 80px)" }}>
           <div className="col-xl-6 col-lg-6">
             <div
               className="footer-three-top-left tw-pe-xl-5"
