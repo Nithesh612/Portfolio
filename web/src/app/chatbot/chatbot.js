@@ -1012,7 +1012,7 @@ export default function Chatbot() {
                                 style={{
                                     background: "linear-gradient(135deg, #fef08a 0%, #facc15 50%, #eab308 100%)",
                                     color: "#451a03",
-                                    padding: "7px 11px 7px 10px",
+                                    padding: "7px 12px",
                                     borderRadius: "16px 16px 4px 16px",
                                     border: "1.5px solid #ffffff",
                                     fontSize: "11.5px",
@@ -1039,33 +1039,6 @@ export default function Chatbot() {
                                         {TOOLTIP_PROMPTS[tooltipTextIndex]}
                                     </motion.span>
                                 </AnimatePresence>
-
-                                {/* Close small cross for tooltip */}
-                                <button
-                                    type="button"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setShowTooltip(false);
-                                    }}
-                                    style={{
-                                        background: "rgba(0, 0, 0, 0.12)",
-                                        border: "none",
-                                        borderRadius: "50%",
-                                        width: "15px",
-                                        height: "15px",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        cursor: "pointer",
-                                        marginLeft: "1px",
-                                        flexShrink: 0,
-                                        color: "#78350f",
-                                        padding: 0,
-                                    }}
-                                    title="Dismiss"
-                                >
-                                    <CloseIcon size={10} color="#78350f" />
-                                </button>
                             </div>
 
                             {/* Speech bubble tail pointing to avatar center */}
