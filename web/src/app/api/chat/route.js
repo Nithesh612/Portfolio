@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { retrieveRelevantChunks } from "./knowledge";
 
-const GEMINI_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"];
+const GEMINI_MODELS = ["gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-flash-latest"];
 
 /**
  * Generate a grounded RAG response from Gemini using retrieved portfolio chunks.
