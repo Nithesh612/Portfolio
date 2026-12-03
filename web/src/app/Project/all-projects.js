@@ -100,13 +100,11 @@ export default function AllProjects() {
           gap: "16px",
         }}
       >
-        <a
+        <Link
           href="/"
-          onClick={(e) => {
-            e.preventDefault();
+          onClick={() => {
             if (typeof window !== "undefined") {
               sessionStorage.setItem("skip_welcome", "true");
-              window.location.href = "/";
             }
           }}
           style={{
@@ -134,7 +132,7 @@ export default function AllProjects() {
           }}
         >
           <span>←</span> Back to Projects
-        </a>
+        </Link>
 
         <a
           href="https://github.com/nithesh612"

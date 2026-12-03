@@ -33,7 +33,7 @@ export default function PortfolioPage() {
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.hash) {
-      setShowWelcome(false);
+      const raf = requestAnimationFrame(() => setShowWelcome(false));
       const id = window.location.hash.substring(1);
       const scrollToTarget = () => {
         const element = document.getElementById(id);
@@ -48,7 +48,7 @@ export default function PortfolioPage() {
       setTimeout(scrollToTarget, 150);
       setTimeout(scrollToTarget, 400);
       setTimeout(scrollToTarget, 800);
-      return;
+      return () => cancelAnimationFrame(raf);
     }
 
     const timer = setTimeout(() => {

@@ -386,6 +386,7 @@ export default function Chatbot() {
 
     const messagesEndRef = useRef(null);
     const inputRef = useRef(null);
+    const msgIdRef = useRef(1);
 
     const TOOLTIP_PROMPTS = [
         "Hey there! Ask me anything!",
@@ -420,7 +421,7 @@ export default function Chatbot() {
         if (!text) return;
 
         const userMsg = {
-            id: Date.now().toString(),
+            id: `user-${++msgIdRef.current}`,
             sender: "user",
             text: text,
             time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
@@ -434,7 +435,7 @@ export default function Chatbot() {
         setTimeout(() => {
             const reply = getBotResponse(text);
             const botMsg = {
-                id: (Date.now() + 1).toString(),
+                id: `bot-${++msgIdRef.current}`,
                 sender: "bot",
                 text: reply,
                 time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),

@@ -12,12 +12,16 @@ export default function HeroSection() {
 
   // Load saved state on mount
   React.useEffect(() => {
+    let raf;
     try {
       const saved = localStorage.getItem("heroDarkMode");
       if (saved !== null) {
-        setToggleActive(saved === "true");
+        raf = requestAnimationFrame(() => setToggleActive(saved === "true"));
       }
     } catch (e) { }
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   // Toggle theme mode & persist state without any audio playback

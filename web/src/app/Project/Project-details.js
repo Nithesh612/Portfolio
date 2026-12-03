@@ -185,13 +185,11 @@ function ProjectDetailContent({ slug }) {
                         justifyContent: "space-between",
                     }}
                 >
-                    <a
+                    <Link
                         href="/"
-                        onClick={(e) => {
-                            e.preventDefault();
+                        onClick={() => {
                             if (typeof window !== "undefined") {
                                 sessionStorage.setItem("skip_welcome", "true");
-                                window.location.href = "/";
                             }
                         }}
                         style={{
@@ -219,7 +217,7 @@ function ProjectDetailContent({ slug }) {
                         }}
                     >
                         <span>←</span> Back to Projects
-                    </a>
+                    </Link>
 
                     <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                         {project.github && (
