@@ -489,7 +489,14 @@ export default function Chatbot() {
             const parts = line.split(/(\*\*.*?\*\*|\[.*?\]\(.*?\))/g);
 
             return (
-                <div key={lIdx} style={{ minHeight: line.trim() === "" ? "8px" : "auto", marginBottom: "3px" }}>
+                <div
+                    key={lIdx}
+                    style={{
+                        minHeight: line.trim() === "" ? "8px" : "auto",
+                        marginBottom: "3px",
+                        whiteSpace: "pre-wrap",
+                    }}
+                >
                     {parts.map((part, pIdx) => {
                         if (part.startsWith("**") && part.endsWith("**")) {
                             return (
@@ -523,7 +530,7 @@ export default function Chatbot() {
                                 </a>
                             );
                         }
-                        return <span key={pIdx}>{part}</span>;
+                        return <React.Fragment key={pIdx}>{part}</React.Fragment>;
                     })}
                 </div>
             );
@@ -843,14 +850,12 @@ export default function Chatbot() {
                             {/* Quick Suggestion Chips with Vector SVG Icons */}
                             <div
                                 style={{
-                                    padding: "8px 14px",
+                                    padding: "10px 14px",
                                     background: "rgba(0, 0, 0, 0.25)",
                                     borderTop: "1px solid rgba(255, 255, 255, 0.06)",
                                     display: "flex",
+                                    flexWrap: "wrap",
                                     gap: "6px",
-                                    overflowX: "auto",
-                                    scrollbarWidth: "none",
-                                    whiteSpace: "nowrap",
                                 }}
                             >
                                 {SUGGESTED_QUESTIONS.map((chip, idx) => {
