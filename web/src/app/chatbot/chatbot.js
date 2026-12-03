@@ -107,7 +107,8 @@ He specializes in building modern, high-performance web applications, Python/Nod
 
     contact: `**Get in Touch with Nithesh:**
 • **GitHub:** [github.com/Nithesh612](https://github.com/Nithesh612)
-• **WhatsApp:** Instant message via the Contact form or wa.me
+• **Resume:** [View / Download PDF](https://drive.google.com/file/d/1wkgIywp-z_TPEPwze_JESzmaIT42MoV6/view?usp=sharing)
+• **Email:** nitheshkumar1206@gmail.com
 • **Location:** India
 • **Status:** Available for freelance projects, full-time engineering roles, and innovative collaborations!`,
 
@@ -416,7 +417,7 @@ export default function Chatbot() {
         setIsOpen((prev) => !prev);
     };
 
-    const handleSendMessage = (textToSend) => {
+    const handleSendMessage = async (textToSend) => {
         const text = (textToSend || inputMessage).trim();
         if (!text) return;
 
@@ -431,18 +432,36 @@ export default function Chatbot() {
         if (!textToSend) setInputMessage("");
         setIsTyping(true);
 
-        // Simulate AI response delay
-        setTimeout(() => {
-            const reply = getBotResponse(text);
-            const botMsg = {
-                id: `bot-${++msgIdRef.current}`,
-                sender: "bot",
-                text: reply,
-                time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-            };
-            setMessages((prev) => [...prev, botMsg]);
-            setIsTyping(false);
-        }, 650);
+        let reply = null;
+        try {
+            const res = await fetch("/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: text }),
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data?.mode === "rag" && data?.reply) {
+                    reply = data.reply;
+                }
+            }
+        } catch {
+            // Fall back to local knowledge base if offline or API unavailable
+        }
+
+        if (!reply) {
+            await new Promise((resolve) => setTimeout(resolve, 450));
+            reply = getBotResponse(text);
+        }
+
+        const botMsg = {
+            id: `bot-${++msgIdRef.current}`,
+            sender: "bot",
+            text: reply,
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        };
+        setMessages((prev) => [...prev, botMsg]);
+        setIsTyping(false);
     };
 
     const handleKeyDown = (e) => {
