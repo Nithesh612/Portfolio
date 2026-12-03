@@ -187,9 +187,11 @@ function ProjectDetailContent({ slug }) {
                 >
                     <Link
                         href="/"
-                        onClick={() => {
+                        onClick={(e) => {
+                            e.preventDefault();
                             if (typeof window !== "undefined") {
                                 sessionStorage.setItem("skip_welcome", "true");
+                                window.location.assign("/");
                             }
                         }}
                         style={{

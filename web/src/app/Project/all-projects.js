@@ -102,9 +102,11 @@ export default function AllProjects() {
       >
         <Link
           href="/"
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
             if (typeof window !== "undefined") {
               sessionStorage.setItem("skip_welcome", "true");
+              window.location.assign("/");
             }
           }}
           style={{

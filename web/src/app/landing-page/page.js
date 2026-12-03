@@ -32,6 +32,13 @@ export default function PortfolioPage() {
   const [showWelcome, setShowWelcome] = useState(true);
 
   useEffect(() => {
+    const skipWelcome = typeof window !== "undefined" && sessionStorage.getItem("skip_welcome");
+    if (skipWelcome) {
+      sessionStorage.removeItem("skip_welcome");
+      const raf = requestAnimationFrame(() => setShowWelcome(false));
+      return () => cancelAnimationFrame(raf);
+    }
+
     if (typeof window !== "undefined" && window.location.hash) {
       const raf = requestAnimationFrame(() => setShowWelcome(false));
       const id = window.location.hash.substring(1);

@@ -6,7 +6,10 @@ export default function Services() {
     <div id="services">
       {/* ======================== Marquee section start =========================== */}
       <div className="marquee tw-pt-17 bg-black">
-        <div className="marquee_left d-flex align-items-center justify-content-between tw-gap-16 overflow-hidden">
+        <div
+          className="marquee_left d-flex align-items-center justify-content-between tw-gap-16 overflow-hidden"
+          style={{ whiteSpace: "nowrap" }}
+        >
           <div>
             <h2 className="marquee-two-title marquee-three-title text-uppercase text-white">
               Services <span className="text-white">-</span>
