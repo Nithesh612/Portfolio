@@ -373,6 +373,7 @@ function MascotIcon({ className = "", isWaving = false }) {
 export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
     const [showTooltip, setShowTooltip] = useState(true);
+    const [showQuickMenu, setShowQuickMenu] = useState(false);
     const [tooltipTextIndex, setTooltipTextIndex] = useState(0);
     const [isTyping, setIsTyping] = useState(false);
     const [inputMessage, setInputMessage] = useState("");
@@ -483,7 +484,7 @@ export default function Chatbot() {
     };
 
     // Helper to format text with bold markdown, line breaks, and links
-    const renderFormattedText = (content) => {
+    const renderFormattedText = (content, isUser = false) => {
         const lines = content.split("\n");
         return lines.map((line, lIdx) => {
             const parts = line.split(/(\*\*.*?\*\*|\[.*?\]\(.*?\))/g);
@@ -500,7 +501,7 @@ export default function Chatbot() {
                     {parts.map((part, pIdx) => {
                         if (part.startsWith("**") && part.endsWith("**")) {
                             return (
-                                <strong key={pIdx} style={{ color: "#ffffff", fontWeight: 600 }}>
+                                <strong key={pIdx} style={{ color: isUser ? "#ffffff" : "#0f172a", fontWeight: 700 }}>
                                     {part.slice(2, -2)}
                                 </strong>
                             );
@@ -515,9 +516,9 @@ export default function Chatbot() {
                                     target={url.startsWith("#") ? "_self" : "_blank"}
                                     rel="noreferrer"
                                     style={{
-                                        color: "#f472b6",
+                                        color: isUser ? "#dbeafe" : "#0F3CC9",
                                         textDecoration: "underline",
-                                        fontWeight: 500,
+                                        fontWeight: 600,
                                         wordBreak: "break-all",
                                     }}
                                     onClick={() => {
@@ -562,76 +563,45 @@ export default function Chatbot() {
                             exit={{ opacity: 0, y: 20, scale: 0.92 }}
                             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                             style={{
-                                width: "clamp(320px, 90vw, 410px)",
-                                height: "min(580px, 78vh)",
-                                borderRadius: "24px",
-                                background: "linear-gradient(165deg, #181326 0%, #0d0b14 100%)",
-                                border: "1px solid rgba(168, 85, 247, 0.35)",
-                                boxShadow:
-                                    "0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 40px rgba(147, 51, 234, 0.25)",
+                                width: "clamp(320px, 90vw, 395px)",
+                                height: "min(560px, 78vh)",
+                                borderRadius: "16px",
+                                background: "#ffffff",
+                                border: "1px solid rgba(15, 60, 201, 0.16)",
+                                boxShadow: "0 20px 55px rgba(0, 0, 0, 0.32)",
                                 display: "flex",
                                 flexDirection: "column",
                                 overflow: "hidden",
-                                backdropFilter: "blur(20px)",
                                 marginBottom: "12px",
                             }}
                         >
-                            {/* Header */}
+                            {/* Royal Blue Header */}
                             <div
                                 style={{
-                                    padding: "14px 18px",
-                                    background: "linear-gradient(90deg, rgba(147, 51, 234, 0.35) 0%, rgba(79, 70, 229, 0.25) 100%)",
-                                    borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+                                    padding: "14px 16px",
+                                    background: "#0F3CC9",
                                     display: "flex",
                                     alignItems: "center",
                                     justifyContent: "space-between",
                                 }}
                             >
-                                <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                                    {/* Avatar in header */}
-                                    <div
+                                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                        <line x1="8" y1="9" x2="16" y2="9" />
+                                        <line x1="8" y1="13" x2="13" y2="13" />
+                                    </svg>
+                                    <h3
                                         style={{
-                                            width: "40px",
-                                            height: "40px",
-                                            borderRadius: "50%",
-                                            background: "linear-gradient(135deg, #f472b6, #a855f7)",
-                                            border: "2px solid rgba(255, 255, 255, 0.5)",
-                                            padding: "2px",
-                                            position: "relative",
-                                            boxShadow: "0 4px 12px rgba(168, 85, 247, 0.4)",
+                                            margin: 0,
+                                            fontSize: "16px",
+                                            fontWeight: 700,
+                                            color: "#ffffff",
+                                            letterSpacing: "0.01em",
                                         }}
                                     >
-                                        <MascotIcon className="w-full h-full" isWaving={false} />
-                                        <span
-                                            style={{
-                                                position: "absolute",
-                                                bottom: "0px",
-                                                right: "0px",
-                                                width: "10px",
-                                                height: "10px",
-                                                borderRadius: "50%",
-                                                backgroundColor: "#22c55e",
-                                                border: "2px solid #0d0b14",
-                                            }}
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <h3
-                                            style={{
-                                                margin: 0,
-                                                fontSize: "15px",
-                                                fontWeight: 700,
-                                                color: "#ffffff",
-                                                letterSpacing: "-0.01em",
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: "6px",
-                                            }}
-                                        >
-                                            <span>E.D.I.T.H</span>
-                                        </h3>
-                                    </div>
+                                        E.D.I.T.H
+                                    </h3>
                                 </div>
 
                                 {/* Header Action Controls */}
@@ -641,22 +611,22 @@ export default function Chatbot() {
                                         onClick={handleClearChat}
                                         title="Clear Chat"
                                         style={{
-                                            background: "rgba(255, 255, 255, 0.08)",
-                                            border: "1px solid rgba(255, 255, 255, 0.12)",
+                                            background: "rgba(255, 255, 255, 0.14)",
+                                            border: "none",
                                             borderRadius: "8px",
                                             width: "30px",
                                             height: "30px",
-                                            color: "#e2e8f0",
+                                            color: "#ffffff",
                                             cursor: "pointer",
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
                                             transition: "all 0.2s",
                                         }}
-                                        onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.16)")}
-                                        onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.08)")}
+                                        onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.25)")}
+                                        onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.14)")}
                                     >
-                                        <TrashIcon size={14} color="#e2e8f0" />
+                                        <TrashIcon size={14} color="#ffffff" />
                                     </button>
 
                                     <button
@@ -664,45 +634,74 @@ export default function Chatbot() {
                                         onClick={() => setIsOpen(false)}
                                         title="Close Chat"
                                         style={{
-                                            background: "rgba(255, 255, 255, 0.08)",
-                                            border: "1px solid rgba(255, 255, 255, 0.12)",
+                                            background: "rgba(255, 255, 255, 0.14)",
+                                            border: "none",
                                             borderRadius: "8px",
                                             width: "30px",
                                             height: "30px",
-                                            color: "#e2e8f0",
+                                            color: "#ffffff",
                                             cursor: "pointer",
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
                                             transition: "all 0.2s",
                                         }}
-                                        onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(239, 68, 68, 0.3)")}
-                                        onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.08)")}
+                                        onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.25)")}
+                                        onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.14)")}
                                     >
-                                        <CloseIcon size={14} color="#e2e8f0" />
+                                        <CloseIcon size={14} color="#ffffff" />
                                     </button>
                                 </div>
+                            </div>
+
+                            {/* Sub-header Strip */}
+                            <div
+                                style={{
+                                    padding: "9px 16px",
+                                    background: "#E8EEFF",
+                                    color: "#111827",
+                                    fontSize: "12.5px",
+                                    fontWeight: 500,
+                                    borderBottom: "1px solid #dbe4ff",
+                                }}
+                            >
+                                Nithesh Kumar R | Python Full Stack Developer &amp; AI
                             </div>
 
                             {/* Chat Message Scrollable Feed */}
                             <div
                                 style={{
                                     flex: 1,
-                                    padding: "18px 16px",
+                                    padding: "14px 16px",
+                                    background: "#ffffff",
                                     overflowY: "auto",
                                     display: "flex",
                                     flexDirection: "column",
-                                    gap: "14px",
+                                    gap: "12px",
                                     scrollbarWidth: "thin",
-                                    scrollbarColor: "rgba(168, 85, 247, 0.3) transparent",
+                                    scrollbarColor: "rgba(15, 60, 201, 0.25) transparent",
                                 }}
                             >
+                                {/* Today Divider */}
+                                <div
+                                    style={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        gap: "10px",
+                                        margin: "2px 0 4px 0",
+                                    }}
+                                >
+                                    <div style={{ flex: 1, height: "1px", backgroundColor: "#e5e7eb" }} />
+                                    <span style={{ fontSize: "11.5px", fontWeight: 600, color: "#4b5563" }}>Today</span>
+                                    <div style={{ flex: 1, height: "1px", backgroundColor: "#e5e7eb" }} />
+                                </div>
+
                                 {messages.map((msg) => (
                                     <motion.div
                                         key={msg.id}
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.25 }}
+                                        transition={{ duration: 0.22 }}
                                         style={{
                                             display: "flex",
                                             flexDirection: "column",
@@ -710,66 +709,58 @@ export default function Chatbot() {
                                             maxWidth: "100%",
                                         }}
                                     >
-                                        <div
-                                            style={{
-                                                display: "flex",
-                                                alignItems: "flex-end",
-                                                gap: "8px",
-                                                maxWidth: "88%",
-                                                flexDirection: msg.sender === "user" ? "row-reverse" : "row",
-                                            }}
-                                        >
-                                            {msg.sender === "bot" && (
-                                                <div
-                                                    style={{
-                                                        width: "28px",
-                                                        height: "28px",
-                                                        borderRadius: "50%",
-                                                        background: "linear-gradient(135deg, #c084fc, #9333ea)",
-                                                        flexShrink: 0,
-                                                        padding: "2px",
-                                                        boxShadow: "0 2px 6px rgba(147, 51, 234, 0.4)",
-                                                    }}
-                                                >
-                                                    <MascotIcon className="w-full h-full" isWaving={false} />
-                                                </div>
-                                            )}
-
+                                        {msg.sender === "bot" && (
                                             <div
                                                 style={{
-                                                    padding: "11px 14px",
-                                                    borderRadius:
-                                                        msg.sender === "user"
-                                                            ? "18px 18px 4px 18px"
-                                                            : "18px 18px 18px 4px",
-                                                    background:
-                                                        msg.sender === "user"
-                                                            ? "linear-gradient(135deg, #9333ea 0%, #7c3aed 100%)"
-                                                            : "rgba(255, 255, 255, 0.07)",
-                                                    color: "#f1f5f9",
-                                                    fontSize: "13.5px",
-                                                    lineHeight: "1.5",
-                                                    border:
-                                                        msg.sender === "user"
-                                                            ? "1px solid rgba(255, 255, 255, 0.2)"
-                                                            : "1px solid rgba(255, 255, 255, 0.09)",
-                                                    boxShadow:
-                                                        msg.sender === "user"
-                                                            ? "0 4px 14px rgba(124, 58, 237, 0.35)"
-                                                            : "0 2px 8px rgba(0, 0, 0, 0.2)",
-                                                    wordBreak: "break-word",
+                                                    width: "22px",
+                                                    height: "22px",
+                                                    borderRadius: "6px",
+                                                    background: "#0F3CC9",
+                                                    display: "flex",
+                                                    alignItems: "center",
+                                                    justifyContent: "center",
+                                                    marginBottom: "6px",
                                                 }}
                                             >
-                                                {renderFormattedText(msg.text)}
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                    <rect x="3" y="8" width="18" height="12" rx="3" />
+                                                    <circle cx="9" cy="14" r="1.2" fill="#ffffff" />
+                                                    <circle cx="15" cy="14" r="1.2" fill="#ffffff" />
+                                                    <line x1="12" y1="3" x2="12" y2="8" />
+                                                </svg>
                                             </div>
+                                        )}
+
+                                        <div
+                                            style={{
+                                                maxWidth: "86%",
+                                                padding: "11px 14px",
+                                                borderRadius:
+                                                    msg.sender === "user"
+                                                        ? "14px 14px 4px 14px"
+                                                        : "12px",
+                                                background: msg.sender === "user" ? "#0F3CC9" : "#ffffff",
+                                                color: msg.sender === "user" ? "#ffffff" : "#111827",
+                                                fontSize: "13.5px",
+                                                lineHeight: "1.5",
+                                                fontWeight: 500,
+                                                border: msg.sender === "user" ? "none" : "1px solid #eef0f4",
+                                                boxShadow:
+                                                    msg.sender === "user"
+                                                        ? "0 3px 10px rgba(15, 60, 201, 0.25)"
+                                                        : "0 2px 10px rgba(0, 0, 0, 0.06)",
+                                                wordBreak: "break-word",
+                                            }}
+                                        >
+                                            {renderFormattedText(msg.text, msg.sender === "user")}
                                         </div>
 
                                         <span
                                             style={{
-                                                fontSize: "10px",
-                                                color: "rgba(255, 255, 255, 0.4)",
-                                                marginTop: "4px",
-                                                padding: msg.sender === "user" ? "0 4px 0 0" : "0 0 0 36px",
+                                                fontSize: "10.5px",
+                                                color: "#6b7280",
+                                                marginTop: "5px",
+                                                padding: "0 2px",
                                             }}
                                         >
                                             {msg.time}
@@ -782,29 +773,15 @@ export default function Chatbot() {
                                     <motion.div
                                         initial={{ opacity: 0, y: 6 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        style={{
-                                            display: "flex",
-                                            alignItems: "center",
-                                            gap: "8px",
-                                        }}
+                                        style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}
                                     >
                                         <div
                                             style={{
-                                                width: "28px",
-                                                height: "28px",
-                                                borderRadius: "50%",
-                                                background: "linear-gradient(135deg, #c084fc, #9333ea)",
-                                                padding: "2px",
-                                            }}
-                                        >
-                                            <MascotIcon className="w-full h-full" isWaving={true} />
-                                        </div>
-                                        <div
-                                            style={{
                                                 padding: "10px 14px",
-                                                borderRadius: "18px 18px 18px 4px",
-                                                background: "rgba(255, 255, 255, 0.08)",
-                                                border: "1px solid rgba(255, 255, 255, 0.1)",
+                                                borderRadius: "12px",
+                                                background: "#ffffff",
+                                                border: "1px solid #eef0f4",
+                                                boxShadow: "0 2px 10px rgba(0, 0, 0, 0.06)",
                                                 display: "flex",
                                                 alignItems: "center",
                                                 gap: "5px",
@@ -813,32 +790,17 @@ export default function Chatbot() {
                                             <motion.span
                                                 animate={{ scale: [1, 1.4, 1] }}
                                                 transition={{ repeat: Infinity, duration: 0.8, delay: 0 }}
-                                                style={{
-                                                    width: "6px",
-                                                    height: "6px",
-                                                    borderRadius: "50%",
-                                                    backgroundColor: "#c084fc",
-                                                }}
+                                                style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#0F3CC9" }}
                                             />
                                             <motion.span
                                                 animate={{ scale: [1, 1.4, 1] }}
                                                 transition={{ repeat: Infinity, duration: 0.8, delay: 0.2 }}
-                                                style={{
-                                                    width: "6px",
-                                                    height: "6px",
-                                                    borderRadius: "50%",
-                                                    backgroundColor: "#a855f7",
-                                                }}
+                                                style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#0F3CC9" }}
                                             />
                                             <motion.span
                                                 animate={{ scale: [1, 1.4, 1] }}
                                                 transition={{ repeat: Infinity, duration: 0.8, delay: 0.4 }}
-                                                style={{
-                                                    width: "6px",
-                                                    height: "6px",
-                                                    borderRadius: "50%",
-                                                    backgroundColor: "#ec4899",
-                                                }}
+                                                style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#0F3CC9" }}
                                             />
                                         </div>
                                     </motion.div>
@@ -847,77 +809,102 @@ export default function Chatbot() {
                                 <div ref={messagesEndRef} />
                             </div>
 
-                            {/* Quick Suggestion Chips with Vector SVG Icons */}
-                            <div
-                                style={{
-                                    padding: "10px 14px",
-                                    background: "rgba(0, 0, 0, 0.25)",
-                                    borderTop: "1px solid rgba(255, 255, 255, 0.06)",
-                                    display: "flex",
-                                    flexWrap: "wrap",
-                                    gap: "6px",
-                                }}
-                            >
-                                {SUGGESTED_QUESTIONS.map((chip, idx) => {
-                                    const IconComponent = chip.icon;
-                                    return (
-                                        <button
-                                            key={idx}
-                                            type="button"
-                                            onClick={() => handleSendMessage(chip.query)}
-                                            style={{
-                                                background: "rgba(168, 85, 247, 0.15)",
-                                                border: "1px solid rgba(168, 85, 247, 0.35)",
-                                                color: "#e9d5ff",
-                                                borderRadius: "14px",
-                                                padding: "5px 11px",
-                                                fontSize: "11.5px",
-                                                fontWeight: 500,
-                                                cursor: "pointer",
-                                                transition: "all 0.2s ease",
-                                                flexShrink: 0,
-                                                display: "inline-flex",
-                                                alignItems: "center",
-                                                gap: "5px",
-                                            }}
-                                            onMouseEnter={(e) => {
-                                                e.currentTarget.style.background = "rgba(168, 85, 247, 0.3)";
-                                                e.currentTarget.style.borderColor = "#c084fc";
-                                            }}
-                                            onMouseLeave={(e) => {
-                                                e.currentTarget.style.background = "rgba(168, 85, 247, 0.15)";
-                                                e.currentTarget.style.borderColor = "rgba(168, 85, 247, 0.35)";
-                                            }}
-                                        >
-                                            <IconComponent size={12} color="#c084fc" />
-                                            <span>{chip.label}</span>
-                                        </button>
-                                    );
-                                })}
-                            </div>
+                            {/* Quick Menu Suggestions (Toggled via bottom-left menu button) */}
+                            {showQuickMenu && (
+                                <div
+                                    style={{
+                                        padding: "10px 14px",
+                                        background: "#f8faff",
+                                        borderTop: "1px solid #e5e7eb",
+                                        display: "flex",
+                                        flexWrap: "wrap",
+                                        gap: "6px",
+                                    }}
+                                >
+                                    {SUGGESTED_QUESTIONS.map((chip, idx) => {
+                                        const IconComponent = chip.icon;
+                                        return (
+                                            <button
+                                                key={idx}
+                                                type="button"
+                                                onClick={() => {
+                                                    setShowQuickMenu(false);
+                                                    handleSendMessage(chip.query);
+                                                }}
+                                                style={{
+                                                    background: "#E8EEFF",
+                                                    border: "1px solid #c7d6ff",
+                                                    color: "#0F3CC9",
+                                                    borderRadius: "14px",
+                                                    padding: "5px 11px",
+                                                    fontSize: "11.5px",
+                                                    fontWeight: 600,
+                                                    cursor: "pointer",
+                                                    transition: "all 0.2s ease",
+                                                    flexShrink: 0,
+                                                    display: "inline-flex",
+                                                    alignItems: "center",
+                                                    gap: "5px",
+                                                }}
+                                            >
+                                                <IconComponent size={12} color="#0F3CC9" />
+                                                <span>{chip.label}</span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            )}
 
-                            {/* Message Input Box */}
+                            {/* JioCare-style Bottom Input Bar */}
                             <div
                                 style={{
-                                    padding: "12px 14px 14px 14px",
-                                    background: "rgba(13, 11, 20, 0.95)",
-                                    borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+                                    padding: "10px 14px 14px 14px",
+                                    background: "#ffffff",
+                                    borderTop: "1px solid #f1f5f9",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: "10px",
                                 }}
                             >
+                                <button
+                                    type="button"
+                                    onClick={() => setShowQuickMenu((prev) => !prev)}
+                                    title="Quick Questions Menu"
+                                    aria-label="Toggle Quick Questions"
+                                    style={{
+                                        width: "40px",
+                                        height: "40px",
+                                        borderRadius: "50%",
+                                        background: "#E8EEFF",
+                                        border: "none",
+                                        color: "#0F3CC9",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        cursor: "pointer",
+                                        flexShrink: 0,
+                                    }}
+                                >
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F3CC9" strokeWidth="2.3" strokeLinecap="round">
+                                        <line x1="4" y1="7" x2="20" y2="7" />
+                                        <line x1="4" y1="12" x2="20" y2="12" />
+                                        <line x1="4" y1="17" x2="20" y2="17" />
+                                    </svg>
+                                </button>
+
                                 <form
                                     onSubmit={(e) => {
                                         e.preventDefault();
                                         handleSendMessage();
                                     }}
                                     style={{
+                                        flex: 1,
                                         display: "flex",
                                         alignItems: "center",
                                         gap: "8px",
-                                        background: "rgba(255, 255, 255, 0.06)",
-                                        border: "1px solid rgba(255, 255, 255, 0.12)",
-                                        borderRadius: "16px",
-                                        padding: "4px 6px 4px 14px",
-                                        transition: "border-color 0.2s",
+                                        background: "#F3F4F6",
+                                        borderRadius: "9999px",
+                                        padding: "6px 10px 6px 16px",
                                     }}
                                 >
                                     <input
@@ -927,13 +914,13 @@ export default function Chatbot() {
                                         value={inputMessage}
                                         onChange={(e) => setInputMessage(e.target.value)}
                                         onKeyDown={handleKeyDown}
-                                        placeholder="Ask about projects, skills, contact..."
+                                        placeholder="Type Here"
                                         style={{
                                             flex: 1,
                                             background: "transparent",
                                             border: "none",
                                             outline: "none",
-                                            color: "#ffffff",
+                                            color: "#111827",
                                             fontSize: "13.5px",
                                             fontFamily: "inherit",
                                         }}
@@ -941,43 +928,27 @@ export default function Chatbot() {
 
                                     <motion.button
                                         type="submit"
-                                        whileHover={{ scale: 1.05 }}
+                                        whileHover={{ scale: 1.06 }}
                                         whileTap={{ scale: 0.92 }}
                                         disabled={!inputMessage.trim()}
                                         style={{
-                                            width: "36px",
-                                            height: "36px",
-                                            borderRadius: "12px",
-                                            background: inputMessage.trim()
-                                                ? "linear-gradient(135deg, #a855f7, #ec4899)"
-                                                : "rgba(255, 255, 255, 0.1)",
+                                            width: "30px",
+                                            height: "30px",
+                                            borderRadius: "50%",
+                                            background: "transparent",
                                             border: "none",
-                                            color: inputMessage.trim() ? "#ffffff" : "rgba(255, 255, 255, 0.3)",
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
                                             cursor: inputMessage.trim() ? "pointer" : "default",
-                                            transition: "background 0.2s",
+                                            opacity: inputMessage.trim() ? 1 : 0.45,
                                         }}
                                     >
-                                        <SendIcon size={15} color={inputMessage.trim() ? "#ffffff" : "rgba(255, 255, 255, 0.4)"} />
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="#0F3CC9">
+                                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                                        </svg>
                                     </motion.button>
                                 </form>
-
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        justifyContent: "space-between",
-                                        alignItems: "center",
-                                        marginTop: "6px",
-                                        padding: "0 4px",
-                                        fontSize: "10.5px",
-                                        color: "rgba(255, 255, 255, 0.35)",
-                                    }}
-                                >
-                                    <span>Powered by E.D.I.T.H</span>
-                                    <span>Instant response</span>
-                                </div>
                             </div>
                         </motion.div>
                     )}
