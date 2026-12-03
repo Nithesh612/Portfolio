@@ -247,8 +247,7 @@ export default function About() {
                         </Link>
 
                         <a
-                          href="/Nithesh_Kumar_Resume.pdf"
-                          download="Nithesh_Kumar_Resume.pdf"
+                          href="https://drive.google.com/uc?export=download&id=1wkgIywp-z_TPEPwze_JESzmaIT42MoV6"
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{

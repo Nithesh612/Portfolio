@@ -37,3 +37,7 @@ Passionate Python Full Stack Developer & AI Integrator with hands-on expertise i
 - **Email**: [nitheshkumar1206@gmail.com](mailto:nitheshkumar1206@gmail.com)
 - **GitHub**: [https://github.com/Nithesh612](https://github.com/Nithesh612)
 - **LinkedIn**: [https://www.linkedin.com/](https://www.linkedin.com/) 
+
+ 
+
+- **Resume**: [View / Download Resume](https://drive.google.com/file/d/1wkgIywp-z_TPEPwze_JESzmaIT42MoV6/view?usp=sharing)

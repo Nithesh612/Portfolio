@@ -430,7 +430,7 @@ export default function Header() {
                     Contact Info
                   </a>
                   <a
-                    href="/Nithesh_Kumar_Resume.pdf"
+                    href="https://drive.google.com/file/d/1wkgIywp-z_TPEPwze_JESzmaIT42MoV6/view?usp=sharing"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="header-dropdown-item"
