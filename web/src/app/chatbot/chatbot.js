@@ -381,7 +381,7 @@ export default function Chatbot() {
         {
             id: "initial-1",
             sender: "bot",
-            text: `Hi there! I'm **E.D.I.T.H**, Nithesh's AI assistant.\n\nAsk me anything about his **projects**, **skills**, **MCA background**, or how to collaborate!`,
+            text: `Hi there! I'm **E.D.I.T.H**, Nithesh's AI assistant.\n\nAsk me anything about his **projects** and **skills**!`,
             time: "Just now",
         },
     ]);
