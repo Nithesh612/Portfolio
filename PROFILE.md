@@ -1,7 +1,7 @@
 # Nithesh Kumar R
 **Python Full Stack Developer & AI** | MCA (Master of Computer Applications)  
 📧 **Email**: [nitheshkumar1206@gmail.com](mailto:nitheshkumar1206@gmail.com)  
-🐙 **GitHub**: [github.com/nithesh612](https://github.com/nithesh612)  
+🐙 **GitHub**: [github.com/Nithesh612](https://github.com/Nithesh612)  
 💼 **LinkedIn**: [linkedin.com/in/nitheshkumar](https://www.linkedin.com/)  
 📍 **Location**: India  
 
@@ -35,6 +35,5 @@ Passionate Python Full Stack Developer & AI Integrator with hands-on expertise i
 ## 📬 Contact & Social Links
 
 - **Email**: [nitheshkumar1206@gmail.com](mailto:nitheshkumar1206@gmail.com)
-- **GitHub**: [https://github.com/nithesh612](https://github.com/nithesh612)
-- **LinkedIn**: [https://www.linkedin.com/](https://www.linkedin.com/)
-- **WhatsApp**: [Connect on WhatsApp](https://wa.me/)
+- **GitHub**: [https://github.com/Nithesh612](https://github.com/Nithesh612)
+- **LinkedIn**: [https://www.linkedin.com/](https://www.linkedin.com/) 

@@ -9,7 +9,7 @@ export const schema = {
       url: "https://nithesh-kumar.vercel.app",
       image: "https://nithesh-kumar.vercel.app/assets/thumbs/cover.png",
       sameAs: [
-        "https://github.com/nithesh612",
+        "https://github.com/Nithesh612",
         "https://www.linkedin.com/in/nitheshkumar",
       ],
       hasCredential: {

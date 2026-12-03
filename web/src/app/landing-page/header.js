@@ -459,7 +459,7 @@ export default function Header() {
           />
 
           <a
-            href="https://github.com/nithesh612"
+            href="https://github.com/Nithesh612"
             target="_blank"
             rel="noopener noreferrer"
             title="GitHub Profile"

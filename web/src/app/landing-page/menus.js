@@ -432,7 +432,7 @@ export default function Menu({ offcanvasOpen, setOffcanvasOpen }) {
 
                   {/* GitHub */}
                   <a
-                    href="https://github.com/nithesh612"
+                    href="https://github.com/Nithesh612"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"

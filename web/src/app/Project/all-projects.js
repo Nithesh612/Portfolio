@@ -137,7 +137,7 @@ export default function AllProjects() {
         </Link>
 
         <a
-          href="https://github.com/nithesh612"
+          href="https://github.com/Nithesh612"
           target="_blank"
           rel="noopener noreferrer"
           style={{

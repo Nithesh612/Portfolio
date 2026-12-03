@@ -106,7 +106,7 @@ He specializes in building modern, high-performance web applications, Python/Nod
 • Strong foundational background in Computer Science, Software Engineering, Data Structures, and Modern Web Architectures.`,
 
     contact: `**Get in Touch with Nithesh:**
-• **GitHub:** [github.com/nithesh612](https://github.com/nithesh612)
+• **GitHub:** [github.com/Nithesh612](https://github.com/Nithesh612)
 • **WhatsApp:** Instant message via the Contact form or wa.me
 • **Location:** India
 • **Status:** Available for freelance projects, full-time engineering roles, and innovative collaborations!`,
