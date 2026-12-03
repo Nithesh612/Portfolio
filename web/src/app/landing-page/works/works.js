@@ -31,16 +31,15 @@ export default function Works() {
                       <h2 className="tw-text-605 fw-medium tw-mb-4">
                         <a
                           className="hover-text-main-two-600"
-                          href="https://nithesh612.github.io/E-Commerce-clone/"
+                          href="https://nexio-hub.vercel.app/"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Thunder - E-Commerce
+                          Nexio Hub — AI &amp; Creative Assets
                         </a>
                       </h2>
                       <p className="tw-text-gray-400 tw-mb-4" style={{ maxWidth: '600px', whiteSpace: 'normal', wordWrap: 'break-word' }}>
-                        A modern and immersive e-commerce platform designed for premium gaming gear.
-                        Features an interactive UI, product showcases, and a seamless shopping experience.
+                        The central bookmarks, AI tools, and creative assets hub for modern creators, designers, and developers.
                       </p>
                     </div>
                     <div className="portfolio-three-list portfolio-list">
@@ -48,17 +47,17 @@ export default function Works() {
                         <li>
                           <a
                             className="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3"
-                            href="#"
+                            href="/Project/nexio-hub"
                           >
-                            HTML / CSS / JS
+                            Next.js / React / Node.js
                           </a>
                         </li>
                         <li>
                           <a
                             className="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3"
-                            href="#"
+                            href="/Project/nexio-hub"
                           >
-                            E-COMMERCE
+                            FULL STACK &amp; AI
                           </a>
                         </li>
                       </ul>
@@ -68,7 +67,7 @@ export default function Works() {
                     <div className="portfolio-three-button">
                       <a
                         className="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white"
-                        href="https://nithesh612.github.io/E-Commerce-clone/"
+                        href="https://nexio-hub.vercel.app/"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -83,14 +82,14 @@ export default function Works() {
                 >
                   <a
                     className="d-block cursor-hide tw-rounded-lg"
-                    href="https://nithesh612.github.io/E-Commerce-clone/"
+                    href="https://nexio-hub.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <img
                       className="w-100 tw-rounded-lg"
-                      src="/assets/thumbs/ecommerce-thumb.png"
-                      alt="Thunder E-commerce"
+                      src="/assets/thumbs/nexio-desktop.png"
+                      alt="Nexio Hub Desktop"
                     />
                   </a>
                 </div>
@@ -102,15 +101,13 @@ export default function Works() {
                       <h2 className="tw-text-605 fw-medium tw-mb-4">
                         <a
                           className="hover-text-main-two-600"
-                          href="https://book-management-system-r1.vercel.app/"
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href="/Project/nexio-hub"
                         >
-                          BookShelf — Management System
+                          Nexio Hub — Tools Directory
                         </a>
                       </h2>
                       <p className="tw-text-gray-400 tw-mb-4" style={{ maxWidth: '600px', whiteSpace: 'normal', wordWrap: 'break-word' }}>
-                        A comprehensive book management system to track and organize reading lists efficiently.
+                        Curated AI tools, design systems, and real-time searchable bookmark collections built with MongoDB and Vercel.
                       </p>
                     </div>
                     <div className="portfolio-three-list portfolio-list">
@@ -118,17 +115,17 @@ export default function Works() {
                         <li>
                           <a
                             className="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3"
-                            href="#"
+                            href="/Project/nexio-hub"
                           >
-                            Next.js / Bootstrap
+                            MongoDB / Tailwind
                           </a>
                         </li>
                         <li>
                           <a
                             className="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3"
-                            href="#"
+                            href="/Project/nexio-hub"
                           >
-                            Full Stack
+                            AI Tools Hub
                           </a>
                         </li>
                       </ul>
@@ -138,9 +135,7 @@ export default function Works() {
                     <div className="portfolio-three-button">
                       <a
                         className="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white"
-                        href="https://book-management-system-r1.vercel.app/"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="/Project/nexio-hub"
                       >
                         <i className="ph ph-arrow-up-right"></i>
                       </a>
@@ -153,14 +148,12 @@ export default function Works() {
                 >
                   <a
                     className="d-block cursor-hide tw-rounded-lg"
-                    href="https://book-management-system-r1.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/Project/nexio-hub"
                   >
                     <img
                       className="w-100 tw-rounded-lg"
-                      src="/assets/thumbs/BMS/image.png"
-                      alt="BookShelf Management System"
+                      src="/assets/thumbs/nexio-laptop.png"
+                      alt="Nexio Hub Tools Directory"
                     />
                   </a>
                 </div>
@@ -169,7 +162,7 @@ export default function Works() {
                 <div className="tw-hover-btn-wrapper d-inline-block">
                   <a
                     className="tw-btn-circle tw-hover-btn-item tw-hover-btn tw-w-160-px tw-h-160-px lh-1 d-inline-flex justify-content-center align-items-center rounded-circle position-relative overflow-hidden"
-                    href="about.html"
+                    href="/Project"
                   >
                     <span className="d-flex flex-column justify-content-center">
                       <span className="text-heading fw-bold tw-transition-3 tw-text-2xl fw-semibold">
