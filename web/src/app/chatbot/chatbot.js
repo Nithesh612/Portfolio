@@ -623,40 +623,7 @@ export default function Chatbot() {
                                             }}
                                         >
                                             <span>E.D.I.T.H</span>
-                                            <span
-                                                style={{
-                                                    fontSize: "10px",
-                                                    fontWeight: 600,
-                                                    padding: "2px 6px",
-                                                    borderRadius: "10px",
-                                                    background: "rgba(168, 85, 247, 0.25)",
-                                                    border: "1px solid rgba(168, 85, 247, 0.4)",
-                                                    color: "#f472b6",
-                                                }}
-                                            >
-                                                PRO
-                                            </span>
                                         </h3>
-                                        <div
-                                            style={{
-                                                fontSize: "11px",
-                                                color: "#c084fc",
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: "5px",
-                                            }}
-                                        >
-                                            <span
-                                                style={{
-                                                    width: "5px",
-                                                    height: "5px",
-                                                    borderRadius: "50%",
-                                                    backgroundColor: "#22c55e",
-                                                    display: "inline-block",
-                                                }}
-                                            />
-                                            Online • Instant Assistant
-                                        </div>
                                     </div>
                                 </div>
 
