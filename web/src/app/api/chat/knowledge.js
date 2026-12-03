@@ -7,45 +7,52 @@
 export const PORTFOLIO_CHUNKS = [
   {
     id: "profile-overview",
-    title: "Profile & Role",
-    keywords: ["nithesh", "who", "role", "developer", "python", "ai", "mca", "location", "india", "bio", "about"],
+    title: "Profile, Role & Objective",
+    keywords: ["nithesh", "who", "role", "developer", "python", "ai", "mca", "location", "india", "bio", "about", "objective"],
     content:
-      "Nithesh Kumar R is a Python Full Stack Developer & AI Integrator based in India with a Master of Computer Applications (MCA) degree. He specializes in building scalable, responsive, and performance-driven web applications using Python, Next.js, React, Node.js, modern databases, and AI workflows.",
+      "Nithesh Kumar R is a Python Full Stack Developer & AI Integrator based in India. Objective: Leverage skills in web development and problem-solving to contribute to innovative projects while continuously enhancing technical expertise. Currently working as Full Stack Developer at Runchable (AMSOL IT) (2026 – Ongoing).",
+  },
+  {
+    id: "work-experience-certifications",
+    title: "Work Experience & Certifications",
+    keywords: ["experience", "work", "company", "runchable", "amsol", "job", "certification", "certifications", "accord", "course", "ongoing"],
+    content:
+      "Work Experience: Full Stack Developer at Runchable (AMSOL IT), 2026 – Ongoing. Certifications: Completed Full Stack Development Course at Accord Info Matrix. Actively open to Python Full Stack Developer, Full Stack Engineer, and AI Web Developer roles.",
+  },
+  {
+    id: "education-qualification",
+    title: "Education & Qualifications (MCA & BCA)",
+    keywords: ["education", "qualification", "degree", "mca", "bca", "college", "paavai", "avs", "percentage", "marks", "study", "2025", "2023"],
+    content:
+      "Qualifications: 1) Completed MCA (Master of Computer Applications) at Paavai College of Engineering in 2025 with 74%. 2) Completed BCA (Bachelor of Computer Applications) at AVS College of Arts and Science in 2023 with 71%.",
   },
   {
     id: "technical-skills",
-    title: "Technical Skills & Stack",
-    keywords: ["skill", "skills", "stack", "tech", "python", "react", "next", "nextjs", "javascript", "typescript", "node", "mongodb", "mysql", "tailwind", "gsap", "framer"],
+    title: "Technical Skills & Core Concepts",
+    keywords: ["skill", "skills", "stack", "tech", "python", "react", "next", "nextjs", "javascript", "typescript", "node", "express", "mongodb", "mysql", "tailwind", "bootstrap", "vite", "oops", "gsap"],
     content:
-      "Core Technical Skills: Programming in Python, JavaScript (ES6+), TypeScript. Frontend with React.js, Next.js 16, HTML5, CSS3, Tailwind CSS, Bootstrap, Framer Motion, Three.js, and GSAP. Backend & APIs with Python, Node.js, Express.js, REST APIs. Databases: MongoDB, MySQL. Developer Tools: Git, GitHub, Vercel, VS Code, Postman, WordPress.",
+      "Technical Skills: Programming Languages: Python, JavaScript (ES6+), TypeScript. Frontend: HTML5, CSS3, Bootstrap, Next.js 16, React.js, Tailwind CSS, Vite, Framer Motion, Three.js, GSAP. Backend: Python, Node.js, Express.js, RESTful APIs. Databases: MySQL, MongoDB Atlas. Tools: Git, GitHub, Visual Studio Code, Vercel, Postman, WordPress. Core Foundations: Data Types, Functions, Logical Programming, File Handling Operations, and OOPs Concepts.",
   },
   {
     id: "project-nexio-hub",
-    title: "Featured Project: Nexio Hub",
+    title: "Featured Portfolio Project: Nexio Hub",
     keywords: ["project", "projects", "nexio", "nexio-hub", "ai tools", "bookmarks", "assets", "work", "showcase"],
     content:
-      "Nexio Hub is Nithesh's featured full-stack project — a central bookmarks, AI tools, and creative assets hub for modern creators, designers, and developers. It features a curated AI & design directory, dynamic category filtering, search tags, and real-time bookmarks. Tech stack: Next.js, React, Tailwind CSS, Node.js, MongoDB, deployed on Vercel. Live Demo: https://nexio-hub.vercel.app/ | GitHub: https://github.com/Nithesh612/Nexio",
+      "Nexio Hub is Nithesh's flagship full-stack project — a central bookmarks, AI tools, and creative assets hub for modern creators, designers, and developers. Features curated AI & design directory, dynamic category filtering, search tags, and real-time bookmarks. Stack: Next.js, React, Tailwind CSS, Node.js, MongoDB, Vercel. Live Demo: https://nexio-hub.vercel.app/ | GitHub: https://github.com/Nithesh612/Nexio",
   },
   {
-    id: "project-portfolio",
-    title: "Interactive 3D Portfolio Website",
-    keywords: ["portfolio", "website", "3d", "lenis", "gsap", "chatbot", "rag", "seo"],
+    id: "resume-projects",
+    title: "Resume Projects (Car Rental & Book Management) & Portfolio",
+    keywords: ["car", "rental", "book", "crud", "mysql", "python", "portfolio", "projects"],
     content:
-      "Nithesh's Interactive Portfolio Website (https://nithesh-kumar.vercel.app/) is built with Next.js 16, React 19, Three.js, GSAP, Lenis smooth scrolling, Framer Motion, and Tailwind CSS, featuring a custom AI assistant, SEO/AEO/GEO optimization, and responsive dark UI.",
-  },
-  {
-    id: "education-experience",
-    title: "Education & Capabilities",
-    keywords: ["education", "degree", "mca", "college", "study", "experience", "services", "hire", "job", "freelance"],
-    content:
-      "Education: Master of Computer Applications (MCA) with a strong foundation in Computer Science, Software Engineering, Data Structures, and Modern Web Architectures. Services & Availability: Full Stack Web Apps, Python & AI Integration, Interactive Frontend & 3D UI, and Performance/SEO optimization. Actively available for Python Full Stack Developer, Full Stack Engineer, AI Web Developer, and freelance opportunities.",
+      "Additional Projects from Nithesh's Resume: 1) Car Rental Management System — Python-based CRUD application with MySQL backend and frontend integration. 2) Book Management System — Full-stack CRUD app using Next.js, React, Node.js, Express.js, MySQL, and Bootstrap. 3) Interactive 3D Portfolio (https://nithesh-kumar.vercel.app/) built with Next.js 16, Three.js, GSAP, Lenis, and Gemini RAG AI.",
   },
   {
     id: "contact-resume",
-    title: "Contact, GitHub & Resume",
-    keywords: ["contact", "email", "gmail", "github", "resume", "cv", "pdf", "hire", "reach", "link"],
+    title: "Contact Details, GitHub & Resume PDF",
+    keywords: ["contact", "phone", "mobile", "number", "email", "gmail", "github", "resume", "cv", "pdf", "hire", "reach"],
     content:
-      "Contact Nithesh Kumar R: Email at nitheshkumar1206@gmail.com, GitHub at https://github.com/Nithesh612, Portfolio at https://nithesh-kumar.vercel.app/. Resume PDF (View/Download): https://drive.google.com/file/d/1wkgIywp-z_TPEPwze_JESzmaIT42MoV6/view?usp=sharing",
+      "Contact Nithesh Kumar R: Phone: +91 9360606184 | Email: nitheshkumar1206@gmail.com | GitHub: https://github.com/Nithesh612 | Portfolio: https://nithesh-kumar.vercel.app/ | Resume PDF (Google Drive): https://drive.google.com/file/d/1wkgIywp-z_TPEPwze_JESzmaIT42MoV6/view?usp=sharing",
   },
 ];
 
