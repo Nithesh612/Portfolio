@@ -145,7 +145,7 @@ function getBotResponse(userText) {
         lower.includes("who are you") ||
         lower.includes("start")
     ) {
-        return `Hello! I'm **Nithesh's Portfolio AI Assistant**!
+        return `Hello! I'm **E.D.I.T.H**, Nithesh's AI Assistant!
 
 I can help you explore Nithesh's:
 • **Projects** (Nexio Hub, Interactive 3D Portfolio)
@@ -380,7 +380,7 @@ export default function Chatbot() {
         {
             id: "initial-1",
             sender: "bot",
-            text: `Hi there! I'm Nithesh's AI assistant.\n\nAsk me anything about his **projects**, **skills**, **MCA background**, or how to collaborate!`,
+            text: `Hi there! I'm **E.D.I.T.H**, Nithesh's AI assistant.\n\nAsk me anything about his **projects**, **skills**, **MCA background**, or how to collaborate!`,
             time: "Just now",
         },
     ]);
@@ -393,7 +393,7 @@ export default function Chatbot() {
         "Hey there! Ask me anything!",
         "Want to see Nithesh's projects?",
         "Looking to hire a Full Stack Dev?",
-        "Chat with Nithesh Kumar AI!",
+        "Chat with E.D.I.T.H!",
     ];
 
     // Rotate tooltip prompts periodically
@@ -622,7 +622,7 @@ export default function Chatbot() {
                                                 gap: "6px",
                                             }}
                                         >
-                                            <span>Nithesh AI</span>
+                                            <span>E.D.I.T.H</span>
                                             <span
                                                 style={{
                                                     fontSize: "10px",
@@ -1003,7 +1003,7 @@ export default function Chatbot() {
                                         color: "rgba(255, 255, 255, 0.35)",
                                     }}
                                 >
-                                    <span>Powered by Nithesh Portfolio AI</span>
+                                    <span>Powered by E.D.I.T.H</span>
                                     <span>Instant response</span>
                                 </div>
                             </div>
@@ -1081,7 +1081,7 @@ export default function Chatbot() {
                 <button
                     type="button"
                     onClick={handleToggleChat}
-                    aria-label={isOpen ? "Close Nithesh AI Chatbot" : "Open Nithesh AI Chatbot"}
+                    aria-label={isOpen ? "Close E.D.I.T.H Chatbot" : "Open E.D.I.T.H Chatbot"}
                     style={{
                         position: "relative",
                         width: "56px",
