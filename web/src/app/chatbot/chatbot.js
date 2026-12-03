@@ -609,24 +609,27 @@ export default function Chatbot() {
                                     <button
                                         type="button"
                                         onClick={handleClearChat}
-                                        title="Clear Chat"
+                                        title="Clear all messages"
                                         style={{
                                             background: "rgba(255, 255, 255, 0.14)",
                                             border: "none",
                                             borderRadius: "8px",
-                                            width: "30px",
                                             height: "30px",
+                                            padding: "0 10px",
                                             color: "#ffffff",
+                                            fontSize: "12px",
+                                            fontWeight: 600,
                                             cursor: "pointer",
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
+                                            whiteSpace: "nowrap",
                                             transition: "all 0.2s",
                                         }}
                                         onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.25)")}
                                         onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.14)")}
                                     >
-                                        <TrashIcon size={14} color="#ffffff" />
+                                        Clear all
                                     </button>
 
                                     <button
