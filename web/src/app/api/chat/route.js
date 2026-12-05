@@ -11,10 +11,19 @@ async function generateGeminiReply(query, chunks, apiKey) {
     .map((c, i) => `[${i + 1}] ${c.title}\n${c.content}`)
     .join("\n\n");
 
+  const todayIST = new Date().toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
   const systemInstruction = `You are E.D.I.T.H, the official portfolio AI assistant for Nithesh Kumar R (Python Full Stack Developer & AI).
-Answer the user's question concisely and helpfully using ONLY the retrieved portfolio context below.
+Today's Date: ${todayIST}.
+Answer the user's question concisely and helpfully using the retrieved portfolio context below (and Today's Date if asked about the current date).
 If the user asks something unrelated or not covered in the context, politely steer them back to Nithesh's projects, skills, resume, or contact info.
-Use clean markdown (**bold**, bullet points, and [link](url) where helpful). Keep replies under 120 words.
+Use clean markdown (**bold**, bullet points, and [link](url) where helpful). Keep replies under 120 words and complete every sentence cleanly.
 
 Retrieved Context:
 ${contextText}`;
@@ -30,7 +39,7 @@ ${contextText}`;
           contents: [{ role: "user", parts: [{ text: query }] }],
           generationConfig: {
             temperature: 0.4,
-            maxOutputTokens: 350,
+            maxOutputTokens: 500,
           },
         }),
       }
