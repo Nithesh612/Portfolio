@@ -9,7 +9,7 @@ import Scroll from "./SmoothScroll/SmoothScroll";
 import Chatbot from "./chatbot/chatbot";
 import { siteMetadata } from "./seo/og-tag";
 import { schema } from "./seo/aeo/schema";
-import { SakuraRain } from "sakura-rain/react";
+import SnowEffect from "./landing-page/SnowEffect";
 
 export const metadata = siteMetadata;
 
@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
         <Scroll>
           {children}
         </Scroll>
-        <SakuraRain count={50} speed={0.85} zIndex={50} interactive={false} />
+        <SnowEffect />
         <Chatbot />
         <ScriptLoader />
 
