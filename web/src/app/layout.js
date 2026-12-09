@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
         <Scroll>
           {children}
         </Scroll>
-        <SakuraRain count={50} speed={0.85} zIndex={50} />
+        <SakuraRain count={50} speed={0.85} zIndex={50} interactive={false} />
         <Chatbot />
         <ScriptLoader />
 
