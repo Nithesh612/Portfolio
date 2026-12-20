@@ -30,6 +30,12 @@ Passionate Python Full Stack Developer & AI Integrator with hands-on expertise i
 - **Live Demo**: [https://nexio-hub.vercel.app/](https://nexio-hub.vercel.app/)
 - **GitHub**: [https://github.com/Nithesh612/Nexio](https://github.com/Nithesh612/Nexio)
 
+### 2. F.R.I.D.A.Y — RAG AI Document Assistant
+- **Description**: Multi-mode Retrieval-Augmented Generation (RAG) assistant for uploading and querying PDF, DOCX, XLSX, and CSV documents using ChromaDB vector search and Google Gemini models.
+- **Tech Stack**: Python, FastAPI, LangChain, ChromaDB, Google Gemini, Pandas, Render
+- **Live Demo**: [https://rag-42e0.onrender.com/](https://rag-42e0.onrender.com/)
+- **GitHub**: [https://github.com/Nithesh612/RAG](https://github.com/Nithesh612/RAG)
+
 ---
 
 ## 📬 Contact & Social Links

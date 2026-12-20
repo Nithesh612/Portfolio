@@ -58,6 +58,7 @@ export default function Footer() {
                     data-aos-delay="300"
                   >
                     <a
+                      aria-label="Back to top"
                       className="footer-three-back-to-top tw-w-170 tw-h-170 lh-1 d-inline-flex justify-content-center align-items-center bg-main-two-600 text-white tw-text-3xl rounded-circle"
                       href="#home"
                       onClick={(e) => {
@@ -78,7 +79,7 @@ export default function Footer() {
                       Nithesh Kumar R Portfolio
                     </h4>
                     <p className="tw-text-lg text-white">
-                      © 2025 Nithesh Kumar R, MCA. All rights reserved
+                      © {new Date().getFullYear()} Nithesh Kumar R, MCA. All rights reserved
                     </p>
                   </div>
                 </div>
@@ -103,7 +104,8 @@ export default function Footer() {
           <img
             className="position-absolute top-0 start-0 z-n1"
             src="/assets/shapes/footer-three-bg-shape.png"
-            alt="shape"
+            alt=""
+            aria-hidden="true"
           />
         </div>
       </section>

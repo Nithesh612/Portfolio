@@ -445,7 +445,7 @@ export default function Menu({ offcanvasOpen, setOffcanvasOpen }) {
 
                   {/* Globe / Portfolio */}
                   <a
-                    href="https://www.nithesh-kumar.vercel.app"
+                    href="https://nithesh-kumar.vercel.app"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Website"

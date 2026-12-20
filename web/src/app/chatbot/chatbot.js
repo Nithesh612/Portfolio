@@ -79,10 +79,11 @@ He specializes in building modern, high-performance web applications, Python/Nod
 
     skills: `**Nithesh's Core Tech Stack & Skills:**
 • **Frontend:** React.js, Next.js (App Router), TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap
-• **Animations & 3D:** GSAP (GreenSock), Framer Motion, Three.js, React Three Fiber
-• **Backend & APIs:** Node.js, Express.js, Python, RESTful APIs
-• **Databases:** MongoDB, MySQL, PostgreSQL
-• **Tools & Platforms:** Git, GitHub, VS Code, Postman, Vercel, Figma, WordPress`,
+• **Animations & Motion:** GSAP (GreenSock), Framer Motion
+• **Backend & APIs:** Python, FastAPI, Node.js, Express.js, RESTful APIs
+• **AI & RAG:** LangChain, Google Gemini, ChromaDB, RAG Assistants
+• **Databases:** MongoDB, MySQL
+• **Tools & Platforms:** Git, GitHub, VS Code, Postman, Vercel, Render, WordPress`,
 
     projects: `**Featured Projects by Nithesh:**
 
@@ -91,9 +92,10 @@ He specializes in building modern, high-performance web applications, Python/Nod
    • Curated AI tools, design inspirations, and real-time searchable directory.
    • [Live Demo](https://nexio-hub.vercel.app/) | [GitHub](https://github.com/Nithesh612/Nexio)
 
-2. **Interactive 3D Portfolio**
-   • *Tech:* Next.js 16, Three.js, GSAP, Framer Motion, Tailwind CSS
-   • Fluid smooth scrolling, interactive physics badges, and custom aesthetic theme.`,
+2. **F.R.I.D.A.Y** — RAG AI Document Assistant
+   • *Tech:* Python, FastAPI, LangChain, ChromaDB, Google Gemini, Render
+   • Upload and chat with PDF, DOCX, XLSX, and CSV documents using Auto, Research & Reason modes.
+   • [Live Demo](https://rag-42e0.onrender.com/) | [GitHub](https://github.com/Nithesh612/RAG)`,
 
     experience: `**Experience & Specialization:**
 • Full Stack Web Development (MERN & Next.js Ecosystem)
@@ -508,13 +510,22 @@ export default function Chatbot() {
                         }
                         if (part.startsWith("[") && part.includes("](") && part.endsWith(")")) {
                             const label = part.slice(1, part.indexOf("]("));
-                            const url = part.slice(part.indexOf("](") + 2, -1);
+                            const rawUrl = part.slice(part.indexOf("](") + 2, -1).trim();
+                            const isSafeUrl =
+                                rawUrl.startsWith("https://") ||
+                                rawUrl.startsWith("http://") ||
+                                rawUrl.startsWith("mailto:") ||
+                                rawUrl.startsWith("#") ||
+                                rawUrl.startsWith("/");
+                            if (!isSafeUrl) {
+                                return <React.Fragment key={pIdx}>{label}</React.Fragment>;
+                            }
                             return (
                                 <a
                                     key={pIdx}
-                                    href={url}
-                                    target={url.startsWith("#") ? "_self" : "_blank"}
-                                    rel="noreferrer"
+                                    href={rawUrl}
+                                    target={rawUrl.startsWith("#") ? "_self" : "_blank"}
+                                    rel="noopener noreferrer"
                                     style={{
                                         color: isUser ? "#dbeafe" : "#0F3CC9",
                                         textDecoration: "underline",
@@ -522,7 +533,7 @@ export default function Chatbot() {
                                         wordBreak: "break-all",
                                     }}
                                     onClick={() => {
-                                        if (url.startsWith("#")) {
+                                        if (rawUrl.startsWith("#")) {
                                             setIsOpen(false);
                                         }
                                     }}

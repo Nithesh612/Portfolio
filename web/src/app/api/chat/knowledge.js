@@ -41,6 +41,13 @@ export const PORTFOLIO_CHUNKS = [
       "Nexio Hub is Nithesh's flagship full-stack project — a central bookmarks, AI tools, and creative assets hub for modern creators, designers, and developers. Features curated AI & design directory, dynamic category filtering, search tags, and real-time bookmarks. Stack: Next.js, React, Tailwind CSS, Node.js, MongoDB, Vercel. Live Demo: https://nexio-hub.vercel.app/ | GitHub: https://github.com/Nithesh612/Nexio",
   },
   {
+    id: "project-friday-rag",
+    title: "Featured Portfolio Project: F.R.I.D.A.Y (RAG AI Assistant)",
+    keywords: ["project", "projects", "friday", "rag", "document", "pdf", "chatbot", "langchain", "chromadb", "fastapi", "gemini", "ai"],
+    content:
+      "F.R.I.D.A.Y is Nithesh's 2nd featured project — a multi-mode Retrieval-Augmented Generation (RAG) AI document assistant. Users can upload .pdf, .docx, .xlsx, and .csv files indexed into ChromaDB with Gemini embeddings (gemini-embedding-001) and chat using Auto, Research, or Reason modes with multi-model Gemini switching and fallback handling. Stack: Python, FastAPI, LangChain, ChromaDB, Google Gemini, Pandas, Render. Live Demo: https://rag-42e0.onrender.com/ | GitHub: https://github.com/Nithesh612/RAG",
+  },
+  {
     id: "resume-projects",
     title: "Resume Projects (Car Rental & Book Management) & Portfolio",
     keywords: ["car", "rental", "book", "crud", "mysql", "python", "portfolio", "projects"],
@@ -82,20 +89,32 @@ export function cosineSimilarity(vecA, vecB) {
  * Call Gemini gemini-embedding-001 for a single text string.
  */
 async function embedText(text, apiKey) {
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent?key=${apiKey}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "models/gemini-embedding-001",
-        content: { parts: [{ text }] },
-      }),
-    }
-  );
-  if (!res.ok) return null;
-  const data = await res.json();
-  return data?.embedding?.values || null;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10_000);
+  try {
+    const res = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          model: "models/gemini-embedding-001",
+          content: { parts: [{ text }] },
+        }),
+      }
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.embedding?.values || null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 /**

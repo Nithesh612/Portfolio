@@ -10,7 +10,7 @@ export const schema = {
       image: "https://nithesh-kumar.vercel.app/assets/thumbs/cover.png",
       sameAs: [
         "https://github.com/Nithesh612",
-        "https://www.linkedin.com/in/nitheshkumar",
+        "https://www.linkedin.com/in/nithesh-kumar-r",
       ],
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
@@ -20,17 +20,23 @@ export const schema = {
       knowsAbout: [
         "Python",
         "Full Stack Development",
+        "FastAPI",
         "Next.js",
         "React",
         "Node.js",
         "TypeScript",
         "Tailwind CSS",
         "Artificial Intelligence",
+        "RAG (Retrieval-Augmented Generation)",
+        "LangChain",
+        "ChromaDB",
+        "Google Gemini",
         "REST APIs",
         "MongoDB",
+        "MySQL",
       ],
       description:
-        "Python Full Stack Developer specializing in Python, Next.js, React, Node.js, and modern AI integrations.",
+        "Python Full Stack Developer specializing in Python, FastAPI, Next.js, React, Node.js, and modern AI/RAG integrations.",
     },
     {
       "@type": "WebSite",

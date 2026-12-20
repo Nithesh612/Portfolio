@@ -60,7 +60,8 @@ export default function Contact() {
         className="position-absolute top-0 start-0 w-100 h-100 z-n1 pointer-events-none"
         style={{ objectFit: "cover", opacity: 0.85, pointerEvents: "none" }}
         src="/assets/shapes/footer-three-bg-shape.png"
-        alt="shape"
+        alt=""
+        aria-hidden="true"
       />
       <div className="container tw-container-1800-px" style={{ paddingLeft: "clamp(30px, 6vw, 100px)", paddingRight: "clamp(30px, 6vw, 100px)" }}>
         {/* Top Contact Section Header from Demo */}
@@ -443,6 +444,7 @@ export default function Contact() {
                     <input
                       type="text"
                       name="name"
+                      aria-label="Your Name"
                       value={contactForm.name}
                       onChange={handleContactChange}
                       placeholder="Your Name"
@@ -456,6 +458,7 @@ export default function Contact() {
                     <input
                       type="email"
                       name="email"
+                      aria-label="Your Email"
                       value={contactForm.email}
                       onChange={handleContactChange}
                       placeholder="Your Email (optional)"
@@ -468,6 +471,7 @@ export default function Contact() {
                     <textarea
                       rows={4}
                       name="message"
+                      aria-label="Your Message"
                       value={contactForm.message}
                       onChange={handleContactChange}
                       placeholder="Write your message..."

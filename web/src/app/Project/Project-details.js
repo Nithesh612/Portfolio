@@ -21,6 +21,7 @@ const projectData = {
         github: "https://github.com/Nithesh612/Nexio",
         role: "Full Stack Developer",
         timeline: "2025 - 2026",
+        deployment: "Vercel Platform",
         status: "🟢 Live in Production",
         overview: "Nexio Hub is a centralized platform curating the best AI tools, design inspirations, and creative resources. Built with modern web architecture to help creators, designers, and developers discover and organize top-tier productivity tools effortlessly.",
         challenge: "Creators and designers constantly struggle with fragmented bookmarks, scattered AI tools, and lost inspiration links across multiple browser tabs and platforms.",
@@ -52,6 +53,58 @@ const projectData = {
             { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/FFFFFF", color: "#FFFFFF" }
         ],
         nextProject: {
+            id: "friday-rag",
+            title: "F.R.I.D.A.Y"
+        }
+    },
+    "friday-rag": {
+        id: "friday-rag",
+        title: "F.R.I.D.A.Y",
+        category: "AI & RAG",
+        tagline: "A multi-mode Retrieval-Augmented Generation (RAG) assistant for chatting with PDF, DOCX, XLSX, and CSV documents.",
+        logo: "F",
+        banner: "/assets/thumbs/friday-desktop.png",
+        gallery: [
+            "/assets/thumbs/friday-desktop.png",
+            "/assets/thumbs/friday-tablet.png",
+            "/assets/thumbs/friday-laptop.png"
+        ],
+        preview: "https://rag-42e0.onrender.com/",
+        github: "https://github.com/Nithesh612/RAG",
+        role: "Python & AI Developer",
+        timeline: "2026",
+        deployment: "Render Platform",
+        status: "🟢 Live in Production",
+        overview: "F.R.I.D.A.Y is a full-stack Retrieval-Augmented Generation (RAG) assistant built with FastAPI, LangChain, ChromaDB, and Google Gemini. It lets users upload structured and unstructured documents (PDF, DOCX, XLSX, CSV) and ask natural-language questions backed by semantic vector search and conversation memory.",
+        challenge: "Standard LLM chat interfaces hallucinate or lack context when answering questions over private reports, spreadsheets, and technical specs, and handling multiple file formats cleanly in a lightweight web app adds ingestion complexity.",
+        solution: "Built a FastAPI backend exposing /upload, /ask, and /health endpoints powered by LangChain document loaders, Gemini embeddings (gemini-embedding-001), and a persistent ChromaDB vector store, paired with a dark minimalist chat UI supporting selectable reasoning modes and automatic model fallback.",
+        features: [
+            {
+                title: "Multi-Format Document Ingestion",
+                desc: "Supports uploading .pdf, .docx, .xlsx, and .csv files directly from the chat composer via base64 encoding, parsed with pypdf, docx2txt, pandas, and openpyxl."
+            },
+            {
+                title: "Semantic Vector Retrieval (ChromaDB)",
+                desc: "Embeds document chunks using Google's gemini-embedding-001 model and stores them in a persistent ChromaDB collection for fast top-K similarity search."
+            },
+            {
+                title: "Multi-Mode & Multi-Model Switching",
+                desc: "Switch between Auto (concise), Research (searches every source first), and Reason (deeper analysis) modes alongside selectable Gemini models with automatic fallback."
+            },
+            {
+                title: "Minimalist Dark Chat UI & FastAPI API",
+                desc: "Clean zinc-dark interface with rolling conversation history, character counter, keyboard shortcuts, and documented OpenAPI endpoints hosted on Render."
+            }
+        ],
+        stack: [
+            { name: "Python", icon: "https://cdn.simpleicons.org/python/3776AB", color: "#3776AB" },
+            { name: "FastAPI", icon: "https://cdn.simpleicons.org/fastapi/009688", color: "#009688" },
+            { name: "LangChain", icon: "https://cdn.simpleicons.org/langchain/FFFFFF", color: "#FFFFFF" },
+            { name: "Google Gemini", icon: "https://cdn.simpleicons.org/googlegemini/8E75B2", color: "#8E75B2" },
+            { name: "Pandas", icon: "https://cdn.simpleicons.org/pandas/FFFFFF", color: "#FFFFFF" },
+            { name: "Render", icon: "https://cdn.simpleicons.org/render/FFFFFF", color: "#FFFFFF" }
+        ],
+        nextProject: {
             id: "nexio-hub",
             title: "Nexio Hub"
         }
@@ -73,6 +126,11 @@ const slugAliases = {
     "nexiohub": "nexio-hub",
     "flowai": "nexio-hub",
     "flowai-hub": "nexio-hub",
+    "friday": "friday-rag",
+    "friday-rag": "friday-rag",
+    "f-r-i-d-a-y": "friday-rag",
+    "rag": "friday-rag",
+    "rag-assistant": "friday-rag",
 };
 
 function ProjectDetailContent({ slug }) {
@@ -359,7 +417,7 @@ function ProjectDetailContent({ slug }) {
                     </div>
                     <div>
                         <div style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "#6b7280", marginBottom: "6px" }}>Deployment</div>
-                        <div style={{ fontSize: "15px", fontWeight: 600, color: "#ffffff" }}>Vercel Platform</div>
+                        <div style={{ fontSize: "15px", fontWeight: 600, color: "#ffffff" }}>{project.deployment || "Vercel Platform"}</div>
                     </div>
                     <div>
                         <div style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "#6b7280", marginBottom: "6px" }}>Source Code</div>

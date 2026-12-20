@@ -200,7 +200,7 @@ export default function CTA() {
 
           {/* Outer Soft Grey Circular Backdrop */}
           <div
-            className="glass-orb-container"
+            className="glass-orb-container cta-orb-container"
             style={{
               width: "clamp(130px, 16vw, 190px)",
               height: "clamp(130px, 16vw, 190px)",

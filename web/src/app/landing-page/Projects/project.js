@@ -34,6 +34,38 @@ const PROJECTS_DATA = [
     desktopImg: "/assets/thumbs/nexio-desktop.png",
     mobileImg1: "/assets/thumbs/nexio-tablet.png",
     mobileImg2: "/assets/thumbs/nexio-laptop.png",
+    imagePosition: "top center",
+  },
+  {
+    id: "friday-rag",
+    num: "02",
+    title: "F.R.I.D.A.Y",
+    subtitle: "RAG AI Document Assistant",
+    tagline: "A multi-mode Retrieval-Augmented Generation (RAG) assistant for chatting with PDF, DOCX, XLSX, and CSV documents.",
+    accentColor: "#a855f7",
+    accentGlow: "rgba(168, 85, 247, 0.35)",
+    cardGradient: "linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)",
+    description:
+      "🤖 F.R.I.D.A.Y is a full-stack Retrieval-Augmented Generation (RAG) AI assistant powered by FastAPI, LangChain, ChromaDB, and Google Gemini. Upload PDF, DOCX, XLSX, or CSV files and query them in real time with grounded, context-aware answers and selectable reasoning modes.",
+    features: [
+      "Multi-format document ingestion (.pdf, .docx, .xlsx, .csv) indexed into ChromaDB vectors",
+      "Auto, Research & Reason modes with multi-model Gemini selector and fallback handling",
+      "Persistent semantic retrieval with conversation history powered by FastAPI & LangChain",
+    ],
+    stack: [
+      { name: "Python", icon: "https://cdn.simpleicons.org/python/3776AB" },
+      { name: "FastAPI", icon: "https://cdn.simpleicons.org/fastapi/009688" },
+      { name: "LangChain", icon: "https://cdn.simpleicons.org/langchain/FFFFFF" },
+      { name: "ChromaDB", icon: "" },
+      { name: "Google Gemini", icon: "https://cdn.simpleicons.org/googlegemini/8E75B2" },
+      { name: "Render", icon: "https://cdn.simpleicons.org/render/FFFFFF" },
+    ],
+    liveUrl: "https://rag-42e0.onrender.com/",
+    githubUrl: "https://github.com/Nithesh612/RAG",
+    desktopImg: "/assets/thumbs/friday-desktop.png",
+    mobileImg1: "/assets/thumbs/friday-tablet.png",
+    mobileImg2: "/assets/thumbs/friday-laptop.png",
+    imagePosition: "bottom center",
   },
 ];
 
@@ -631,7 +663,7 @@ export default function Project2() {
                         alt={`${activeProject.title} Tablet View`}
                         fill
                         sizes="(max-width: 768px) 320px, 400px"
-                        style={{ objectFit: "cover", objectPosition: "top left" }}
+                        style={{ objectFit: "cover", objectPosition: activeProject.imagePosition || "top center" }}
                       />
                     </div>
                   </a>
@@ -673,32 +705,26 @@ export default function Project2() {
                         flexDirection: "column",
                       }}
                     >
-                      {/* Screen Status Bar */}
+                      {/* Laptop Webcam Bezel */}
                       <div
                         style={{
                           height: "16px",
                           backgroundColor: "#05070a",
                           display: "flex",
-                          justifyContent: "space-between",
+                          justifyContent: "center",
                           alignItems: "center",
-                          padding: "0 8px",
-                          fontSize: "8px",
-                          color: "rgba(255, 255, 255, 0.65)",
-                          fontFamily: "monospace",
                           zIndex: 2,
                         }}
                       >
-                        <span>2:21</span>
                         <div
                           style={{
-                            width: "4px",
-                            height: "4px",
+                            width: "5px",
+                            height: "5px",
                             borderRadius: "50%",
                             backgroundColor: "#1e293b",
                             border: "1px solid rgba(255, 255, 255, 0.25)",
                           }}
                         />
-                        <span>5G</span>
                       </div>
 
                       {/* Screen Content */}
@@ -708,7 +734,7 @@ export default function Project2() {
                           alt={`${activeProject.title} Laptop View`}
                           fill
                           sizes="(max-width: 768px) 320px, 450px"
-                          style={{ objectFit: "cover", objectPosition: "top left" }}
+                          style={{ objectFit: "cover", objectPosition: activeProject.imagePosition || "top center" }}
                         />
                       </div>
                     </div>
@@ -796,7 +822,7 @@ export default function Project2() {
                       alt={`${activeProject.title} Desktop Showcase`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
-                      style={{ objectFit: "cover", objectPosition: "top left" }}
+                      style={{ objectFit: "cover", objectPosition: activeProject.imagePosition || "top center" }}
                     />
                   </div>
                 </Link>
@@ -921,7 +947,7 @@ export default function Project2() {
                   alt={activeProject.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"
-                  style={{ objectFit: "cover", objectPosition: "top left" }}
+                  style={{ objectFit: "cover", objectPosition: activeProject.imagePosition || "top center" }}
                 />
               </div>
             </Link>

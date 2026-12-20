@@ -563,6 +563,16 @@ export default function HeroSection() {
           <div
             className={`hero-toggle-switch ${toggleActive ? "is-active" : ""}`}
             onClick={handleToggle}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleToggle();
+              }
+            }}
+            role="switch"
+            tabIndex={0}
+            aria-checked={toggleActive}
+            aria-label={toggleActive ? "Switch to light mode" : "Switch to dark mode"}
             title={toggleActive ? "Click for Light Mode" : "Click for Dark Mode"}
           >
             <div className="hero-switch-inner-track">

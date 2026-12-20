@@ -58,14 +58,15 @@ export default function Services() {
                           <img
                             className="tw-transition-3"
                             src="/assets/icons/service-three-arrow.svg"
-                            alt="arrow"
+                            alt=""
+                            aria-hidden="true"
                           />
                         </span>
                       </div>
                       <div>
                         <div>
                           <h2 className="service-three-title tw-text-15 text-white tw-mb-4">
-                            <a href="service-details.html">Web Development</a>
+                            <a href="#contact">Full Stack Development</a>
                           </h2>
                         </div>
                         <div className="portfolio-list portfolio-two-list">
@@ -75,15 +76,7 @@ export default function Services() {
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
                                 href="#"
                               >
-                                Full Stack
-                              </a>
-                            </li>
-                            <li>
-                              <a
-                                className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
-                              >
-                                Frontend UI
+                                Python / FastAPI
                               </a>
                             </li>
                             <li>
@@ -94,15 +87,30 @@ export default function Services() {
                                 React / Next.js
                               </a>
                             </li>
+                            <li>
+                              <a
+                                className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
+                                href="#"
+                              >
+                                MySQL &amp; MongoDB
+                              </a>
+                            </li>
                           </ul>
                         </div>
                       </div>
                     </div>
                     <div className="service-three-thumb">
-                      <a href="service-details.html">
+                      <a href="#contact">
                         <img
-                          src="/assets/thumbs/service-three-thumb3.png"
-                          alt="thumb1"
+                          src="/assets/thumbs/full-stack.png"
+                          alt="Full Stack Development"
+                          style={{
+                            maxWidth: "552px",
+                            width: "100%",
+                            aspectRatio: "552 / 236",
+                            objectFit: "cover",
+                            borderRadius: "9999px",
+                          }}
                         />
                       </a>
                     </div>
@@ -123,14 +131,15 @@ export default function Services() {
                           <img
                             className="tw-transition-3"
                             src="/assets/icons/service-three-arrow.svg"
-                            alt="arrow"
+                            alt=""
+                            aria-hidden="true"
                           />
                         </span>
                       </div>
                       <div>
                         <div>
                           <h2 className="service-three-title tw-text-15 text-white tw-mb-4">
-                            <a href="service-details.html">Business Branding</a>
+                            <a href="#contact">AI Automation</a>
                           </h2>
                         </div>
                         <div className="portfolio-list portfolio-two-list">
@@ -140,7 +149,7 @@ export default function Services() {
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
                                 href="#"
                               >
-                                Creative Direction
+                                RAG Assistants
                               </a>
                             </li>
                             <li>
@@ -148,7 +157,7 @@ export default function Services() {
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
                                 href="#"
                               >
-                                Brand Identity
+                                Workflow Agents
                               </a>
                             </li>
                             <li>
@@ -156,7 +165,7 @@ export default function Services() {
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
                                 href="#"
                               >
-                                Graphic Design
+                                LLM Integration
                               </a>
                             </li>
                           </ul>
@@ -164,10 +173,18 @@ export default function Services() {
                       </div>
                     </div>
                     <div className="service-three-thumb">
-                      <a href="service-details.html">
+                      <a href="#contact">
                         <img
-                          src="/assets/thumbs/service-three-thumb2.png"
-                          alt="thumb1"
+                          src="/assets/thumbs/ai-automation.png"
+                          alt="AI Automation"
+                          style={{
+                            maxWidth: "552px",
+                            width: "100%",
+                            aspectRatio: "552 / 236",
+                            objectFit: "cover",
+                            objectPosition: "center 46%",
+                            borderRadius: "9999px",
+                          }}
                         />
                       </a>
                     </div>
@@ -188,14 +205,15 @@ export default function Services() {
                           <img
                             className="tw-transition-3"
                             src="/assets/icons/service-three-arrow.svg"
-                            alt="arrow"
+                            alt=""
+                            aria-hidden="true"
                           />
                         </span>
                       </div>
                       <div>
                         <div>
                           <h2 className="service-three-title tw-text-15 text-white tw-mb-4">
-                            <a href="service-details.html">Graphic Design</a>
+                            <a href="#contact">Video Editing</a>
                           </h2>
                         </div>
                         <div className="portfolio-list portfolio-two-list">
@@ -205,7 +223,7 @@ export default function Services() {
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
                                 href="#"
                               >
-                                Illustration
+                                Video Editing
                               </a>
                             </li>
                             <li>
@@ -213,7 +231,7 @@ export default function Services() {
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
                                 href="#"
                               >
-                                Creative Direction
+                                Color Grading
                               </a>
                             </li>
                             <li>
@@ -221,7 +239,7 @@ export default function Services() {
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
                                 href="#"
                               >
-                                Visual Identity
+                                Photo Retouching
                               </a>
                             </li>
                           </ul>
@@ -229,10 +247,17 @@ export default function Services() {
                       </div>
                     </div>
                     <div className="service-three-thumb">
-                      <a href="service-details.html">
+                      <a href="#contact">
                         <img
-                          src="/assets/thumbs/service-three-thumb1.png"
-                          alt="thumb1"
+                          src="/assets/thumbs/video-editing.png"
+                          alt="Video Editing"
+                          style={{
+                            maxWidth: "552px",
+                            width: "100%",
+                            aspectRatio: "552 / 236",
+                            objectFit: "cover",
+                            borderRadius: "9999px",
+                          }}
                         />
                       </a>
                     </div>
@@ -253,14 +278,15 @@ export default function Services() {
                           <img
                             className="tw-transition-3"
                             src="/assets/icons/service-three-arrow.svg"
-                            alt="arrow"
+                            alt=""
+                            aria-hidden="true"
                           />
                         </span>
                       </div>
                       <div>
                         <div>
                           <h2 className="service-three-title tw-text-15 text-white tw-mb-4">
-                            <a href="service-details.html">Application Design</a>
+                            <a href="#contact">Application Design</a>
                           </h2>
                         </div>
                         <div className="portfolio-list portfolio-two-list">
@@ -294,10 +320,10 @@ export default function Services() {
                       </div>
                     </div>
                     <div className="service-three-thumb">
-                      <a href="service-details.html">
+                      <a href="#contact">
                         <img
-                          src="/assets/thumbs/service-three-thumb4.png"
-                          alt="thumb1"
+                          src="/assets/services/service-three-thumb3.png"
+                          alt="Application Design"
                         />
                       </a>
                     </div>

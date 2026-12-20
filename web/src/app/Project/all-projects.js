@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 
 const allProjectsList = [
   {
@@ -22,9 +21,27 @@ const allProjectsList = [
     preview: "https://nexio-hub.vercel.app/",
     detailUrl: "/Project/nexio-hub",
   },
+  {
+    id: "friday-rag",
+    title: "F.R.I.D.A.Y",
+    category: "AI & RAG",
+    desc: "Multi-mode Retrieval-Augmented Generation (RAG) assistant for uploading and chatting with PDF, DOCX, XLSX, and CSV documents using ChromaDB and Gemini.",
+    logo: "F",
+    thumbnail: "/assets/thumbs/friday-desktop.png",
+    stack: [
+      { name: "Python", icon: "https://cdn.simpleicons.org/python/3776AB" },
+      { name: "FastAPI", icon: "https://cdn.simpleicons.org/fastapi/009688" },
+      { name: "LangChain", icon: "https://cdn.simpleicons.org/langchain/FFFFFF" },
+      { name: "Google Gemini", icon: "https://cdn.simpleicons.org/googlegemini/8E75B2" },
+      { name: "Render", icon: "https://cdn.simpleicons.org/render/FFFFFF" },
+    ],
+    github: "https://github.com/Nithesh612/RAG",
+    preview: "https://rag-42e0.onrender.com/",
+    detailUrl: "/Project/friday-rag",
+  },
 ];
 
-const categories = ["All", "Full Stack & AI"];
+const categories = ["All", "Full Stack & AI", "AI & RAG"];
 
 export default function AllProjects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -250,7 +267,7 @@ export default function AllProjects() {
           maxWidth: "1280px",
           margin: "0 auto",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
           gap: "28px",
         }}
       >

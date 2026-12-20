@@ -100,15 +100,17 @@ export default function Works() {
                   <div className="tw-mb-6">
                     <div >
                       <h2 className="tw-text-605 fw-medium tw-mb-4">
-                        <Link
+                        <a
                           className="hover-text-main-two-600"
-                          href="/Project/nexio-hub"
+                          href="https://rag-42e0.onrender.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
                         >
-                          Nexio Hub — Tools Directory
-                        </Link>
+                          F.R.I.D.A.Y — RAG AI Document Assistant
+                        </a>
                       </h2>
                       <p className="tw-text-gray-400 tw-mb-4" style={{ maxWidth: '600px', whiteSpace: 'normal', wordWrap: 'break-word' }}>
-                        Curated AI tools, design systems, and real-time searchable bookmark collections built with MongoDB and Vercel.
+                        Multi-mode Retrieval-Augmented Generation (RAG) assistant for uploading and chatting with PDF, DOCX, XLSX, and CSV documents using ChromaDB and Gemini.
                       </p>
                     </div>
                     <div className="portfolio-three-list portfolio-list">
@@ -116,17 +118,17 @@ export default function Works() {
                         <li>
                           <Link
                             className="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3"
-                            href="/Project/nexio-hub"
+                            href="/Project/friday-rag"
                           >
-                            MongoDB / Tailwind
+                            Python / FastAPI / LangChain
                           </Link>
                         </li>
                         <li>
                           <Link
                             className="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3"
-                            href="/Project/nexio-hub"
+                            href="/Project/friday-rag"
                           >
-                            AI Tools Hub
+                            AI &amp; RAG
                           </Link>
                         </li>
                       </ul>
@@ -134,12 +136,14 @@ export default function Works() {
                   </div>
                   <div>
                     <div className="portfolio-three-button">
-                      <Link
+                      <a
                         className="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white"
-                        href="/Project/nexio-hub"
+                        href="https://rag-42e0.onrender.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
                         <i className="ph ph-arrow-up-right"></i>
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -149,12 +153,12 @@ export default function Works() {
                 >
                   <Link
                     className="d-block cursor-hide tw-rounded-lg"
-                    href="/Project/nexio-hub"
+                    href="/Project/friday-rag"
                   >
                     <img
                       className="w-100 tw-rounded-lg"
-                      src="/assets/thumbs/nexio-laptop.png"
-                      alt="Nexio Hub Tools Directory"
+                      src="/assets/thumbs/friday-desktop.png"
+                      alt="F.R.I.D.A.Y RAG AI Assistant"
                     />
                   </Link>
                 </div>

@@ -1,7 +1,7 @@
 const baseUrl = "https://nithesh-kumar.vercel.app";
 
 export default function sitemap() {
-  const projects = ["nexio-hub"];
+  const projects = ["nexio-hub", "friday-rag"];
 
   const projectUrls = projects.map((slug) => ({
     url: `${baseUrl}/Project/${slug}`,
