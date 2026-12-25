@@ -74,7 +74,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 Python / FastAPI
                               </a>
@@ -82,7 +82,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 React / Next.js
                               </a>
@@ -90,7 +90,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 MySQL &amp; MongoDB
                               </a>
@@ -147,7 +147,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 RAG Assistants
                               </a>
@@ -155,7 +155,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 Workflow Agents
                               </a>
@@ -163,7 +163,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 LLM Integration
                               </a>
@@ -221,7 +221,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 Video Editing
                               </a>
@@ -229,7 +229,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 Color Grading
                               </a>
@@ -237,7 +237,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 Photo Retouching
                               </a>
@@ -294,7 +294,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 Creative Direction
                               </a>
@@ -302,7 +302,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 Brand Identity
                               </a>
@@ -310,7 +310,7 @@ export default function Services() {
                             <li>
                               <a
                                 className="text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                href="#"
+                                href="#contact"
                               >
                                 Graphic Design
                               </a>

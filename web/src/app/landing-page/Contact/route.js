@@ -73,10 +73,12 @@ export async function POST(request) {
       },
     });
 
-    const mailSubject = subject || `Message from ${name}`;
+    const safeHeaderName = name.replace(/[\r\n"<>]/g, " ").trim();
+    const safeHeaderSubject = subject.replace(/[\r\n]+/g, " ").trim();
+    const mailSubject = safeHeaderSubject || `Message from ${safeHeaderName}`;
 
     await transporter.sendMail({
-      from: `"${name.replace(/"/g, "")}" <${user}>`,
+      from: `"${safeHeaderName}" <${user}>`,
       to: "nitheshkumar1206@gmail.com",
       replyTo: email,
       subject: mailSubject,

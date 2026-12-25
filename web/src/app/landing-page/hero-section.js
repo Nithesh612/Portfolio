@@ -624,8 +624,8 @@ export default function HeroSection() {
             <span
               style={{
                 position: "absolute",
-                right: "clamp(-20px, -1.8vw, -28px)",
-                bottom: "clamp(-3px, -0.4vw, -6px)",
+                right: "clamp(-28px, -1.8vw, -20px)",
+                bottom: "clamp(-6px, -0.4vw, -3px)",
                 display: "inline-flex",
                 alignItems: "center",
                 lineHeight: 1,

@@ -516,7 +516,7 @@ export default function Chatbot() {
                                 rawUrl.startsWith("http://") ||
                                 rawUrl.startsWith("mailto:") ||
                                 rawUrl.startsWith("#") ||
-                                rawUrl.startsWith("/");
+                                (rawUrl.startsWith("/") && !rawUrl.startsWith("//"));
                             if (!isSafeUrl) {
                                 return <React.Fragment key={pIdx}>{label}</React.Fragment>;
                             }

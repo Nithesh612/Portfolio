@@ -232,7 +232,7 @@ export default function WelcomeScreen() {
         >
           <motion.span
             initial={{ width: "0ch" }}
-            animate={{ width: "29ch" }}
+            animate={{ width: "24ch" }}
             transition={{
               delay: 0.25,
               duration: 0.45,
@@ -240,7 +240,7 @@ export default function WelcomeScreen() {
             }}
             style={{ display: "inline-block", overflow: "hidden", whiteSpace: "nowrap" }}
           >
-            www.nithesh-kumar.vercel.app
+            nithesh-kumar.vercel.app
           </motion.span>
 
           <motion.span
