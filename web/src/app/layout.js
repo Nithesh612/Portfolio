@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
         <Scroll>
           {children}
         </Scroll>
-        <SnowEffect />
+        {/* <SnowEffect /> */}
         <Chatbot />
         <ScriptLoader />
 

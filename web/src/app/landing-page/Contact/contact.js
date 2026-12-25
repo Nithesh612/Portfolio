@@ -5,8 +5,11 @@ export default function Contact() {
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
+    subject: "",
     message: "",
   });
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   const handleContactChange = (e) => {
@@ -17,7 +20,9 @@ export default function Contact() {
   };
 
   const getEmailContent = () => {
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${contactForm.name}`);
+    const subject = encodeURIComponent(
+      contactForm.subject || `Message from ${contactForm.name}`
+    );
     const emailInfo = contactForm.email ? `Sender Email: ${contactForm.email}\n` : "";
     const body = encodeURIComponent(
       `Hi Nithesh,\n\nName: ${contactForm.name}\n${emailInfo}\nMessage:\n${contactForm.message}`
@@ -27,7 +32,11 @@ export default function Contact() {
 
   const getGmailWebUrl = () => {
     const subject = encodeURIComponent(
-      contactForm.name ? `Portfolio Inquiry from ${contactForm.name}` : `Portfolio Inquiry - Nithesh Kumar`
+      contactForm.subject
+        ? `${contactForm.subject} — ${contactForm.name}`
+        : contactForm.name
+          ? `Message from ${contactForm.name}`
+          : `Message for Nithesh Kumar`
     );
     let bodyText = "";
     if (contactForm.name) bodyText += `Hi Nithesh,\n\nName: ${contactForm.name}\n`;
@@ -37,11 +46,30 @@ export default function Contact() {
     return `https://mail.google.com/mail/?view=cm&fs=1&to=nitheshkumar1206@gmail.com&su=${subject}&body=${body}`;
   };
 
-  const handleSendEmail = (e) => {
+  const handleSendEmail = async (e) => {
     e.preventDefault();
-    if (!contactForm.name || !contactForm.message) return;
-    const { subject, body } = getEmailContent();
-    window.location.href = `mailto:nitheshkumar1206@gmail.com?subject=${subject}&body=${body}`;
+    if (!contactForm.name || !contactForm.email || !contactForm.message || sending) return;
+
+    setSending(true);
+    setStatus(null);
+    try {
+      const res = await fetch("/landing-page/Contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contactForm),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus({ type: "error", text: data?.error || "Failed to send message." });
+      } else {
+        setStatus({ type: "success", text: "Message sent." });
+        setContactForm({ name: "", email: "", subject: "", message: "" });
+      }
+    } catch {
+      setStatus({ type: "error", text: "Network error. Please try again or use Gmail Web." });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -434,7 +462,7 @@ export default function Contact() {
                       margin: 0,
                     }}
                   >
-                    Opens your email client ready to send to nitheshkumar1206@gmail.com.
+                    Send a direct message straight to nitheshkumar1206@gmail.com.
                   </p>
                 </div>
 
@@ -451,6 +479,7 @@ export default function Contact() {
                       required
                       suppressHydrationWarning
                       className="premium-contact-input"
+                      style={{ color: "#ffffff", caretColor: "#ffffff" }}
                     />
                   </div>
 
@@ -461,9 +490,25 @@ export default function Contact() {
                       aria-label="Your Email"
                       value={contactForm.email}
                       onChange={handleContactChange}
-                      placeholder="Your Email (optional)"
+                      placeholder="Your Email"
+                      required
                       suppressHydrationWarning
                       className="premium-contact-input"
+                      style={{ color: "#ffffff", caretColor: "#ffffff" }}
+                    />
+                  </div>
+
+                  <div>
+                    <input
+                      type="text"
+                      name="subject"
+                      aria-label="Subject"
+                      value={contactForm.subject}
+                      onChange={handleContactChange}
+                      placeholder="Subject (optional)"
+                      suppressHydrationWarning
+                      className="premium-contact-input"
+                      style={{ color: "#ffffff", caretColor: "#ffffff" }}
                     />
                   </div>
 
@@ -478,12 +523,13 @@ export default function Contact() {
                       required
                       suppressHydrationWarning
                       className="premium-contact-textarea"
+                      style={{ color: "#ffffff", caretColor: "#ffffff" }}
                     />
                   </div>
 
                   <button
                     type="submit"
-                    disabled={!contactForm.name || !contactForm.message}
+                    disabled={sending || !contactForm.name || !contactForm.email || !contactForm.message}
                     className="premium-send-btn"
                   >
                     <svg
@@ -493,8 +539,23 @@ export default function Contact() {
                     >
                       <path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.8429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.9702544,11.6889879 L4.13399899,1.16126562 C3.34915502,0.9 2.40734225,1.00636533 1.77946707,1.4776575 C0.994623095,2.10604706 0.837654326,3.0486314 1.15159189,3.99621575 L3.03521743,10.4371852 C3.03521743,10.5942826 3.19218622,10.75138 3.50612381,10.75138 L16.6915026,11.5368670 C16.6915026,11.5368670 17.1624089,11.5368670 17.1624089,12.0081591 C17.1624089,12.4794512 16.6915026,12.4744748 16.6915026,12.4744748 Z" />
                     </svg>
-                    <span>SEND MESSAGE</span>
+                    <span>{sending ? "SENDING..." : "SEND MESSAGE"}</span>
                   </button>
+
+                  {status && (
+                    <p
+                      role="status"
+                      style={{
+                        margin: "-4px 0 0 0",
+                        textAlign: "center",
+                        fontSize: "13px",
+                        fontWeight: 500,
+                        color: status.type === "success" ? "#4ade80" : "#f87171",
+                      }}
+                    >
+                      {status.text}
+                    </p>
+                  )}
 
                   <div style={{ display: "flex", justifyContent: "center", marginTop: "-6px" }}>
                     <a
@@ -530,70 +591,31 @@ export default function Contact() {
                       <span>Or open in Gmail Web</span>
                     </a>
                   </div>
-
-                  {/* Status Footer */}
-                  <div
-                    className="contact-status-badge"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      padding: "8px 16px",
-                      marginTop: "16px",
-                      borderRadius: "100px",
-                      background: "rgba(74, 222, 128, 0.08)",
-                      border: "1px solid rgba(74, 222, 128, 0.2)",
-                      backdropFilter: "blur(8px)",
-                      transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                      cursor: "default",
-                      width: "fit-content",
-                    }}
-                  >
-                    <div style={{ position: "relative", width: "10px", height: "10px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <span
-                        className="status-ping"
-                        style={{
-                          position: "absolute",
-                          width: "100%",
-                          height: "100%",
-                          borderRadius: "50%",
-                          backgroundColor: "#4ade80",
-                          opacity: 0.75,
-                          animation: "pingRadar 2s cubic-bezier(0, 0, 0.2, 1) infinite",
-                        }}
-                      />
-                      <span
-                        className="status-dot"
-                        style={{
-                          position: "relative",
-                          width: "8px",
-                          height: "8px",
-                          borderRadius: "50%",
-                          backgroundColor: "#22c55e",
-                          boxShadow: "0 0 10px #22c55e, 0 0 20px rgba(34, 197, 94, 0.5)",
-                          animation: "pulseStatusDot 2s infinite ease-in-out",
-                        }}
-                      />
-                    </div>
-                    <p
-                      style={{
-                        fontSize: "12px",
-                        fontWeight: 500,
-                        letterSpacing: "0.02em",
-                        color: "rgba(255, 255, 255, 0.8)",
-                        fontFamily: "var(--font-mono, monospace)",
-                        margin: 0,
-                      }}
-                    >
-                      Usually replies within a few hours
-                    </p>
-                  </div>
                 </form>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <style>{`
+        .premium-contact-input,
+        .premium-contact-textarea {
+          color: #ffffff !important;
+          caret-color: #ffffff;
+        }
+        .premium-contact-input::placeholder,
+        .premium-contact-textarea::placeholder {
+          color: rgba(255, 255, 255, 0.45) !important;
+        }
+        .premium-contact-input:-webkit-autofill,
+        .premium-contact-input:-webkit-autofill:hover,
+        .premium-contact-input:-webkit-autofill:focus,
+        .premium-contact-textarea:-webkit-autofill {
+          -webkit-text-fill-color: #ffffff !important;
+          -webkit-box-shadow: 0 0 0px 1000px #0c0c0e inset !important;
+          transition: background-color 5000s ease-in-out 0s;
+        }
+      `}</style>
     </section>
   );
 }
