@@ -36,9 +36,9 @@ export async function POST(request) {
     const subject = typeof body?.subject === "string" ? body.subject.trim() : "";
     const message = typeof body?.message === "string" ? body.message.trim() : "";
 
-    if (!name || !email || !message) {
+    if (!name || !subject || !email || !message) {
       return NextResponse.json(
-        { error: "Name, email, and message are required." },
+        { error: "Name, subject, email, and message are required." },
         { status: 400 }
       );
     }
@@ -73,16 +73,14 @@ export async function POST(request) {
       },
     });
 
-    const mailSubject = subject
-      ? `${subject} — ${name}`
-      : `Message from ${name}`;
+    const mailSubject = subject || `Message from ${name}`;
 
     await transporter.sendMail({
       from: `"${name.replace(/"/g, "")}" <${user}>`,
-      to: user,
+      to: "nitheshkumar1206@gmail.com",
       replyTo: email,
       subject: mailSubject,
-      text: `Hi Nithesh,\n\n${message}\n\nBest regards,\n${name}\n${email}`,
+      text: message,
     });
 
     return NextResponse.json({ success: true, message: "Message sent successfully!" });

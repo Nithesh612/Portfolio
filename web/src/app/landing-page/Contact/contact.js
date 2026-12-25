@@ -48,7 +48,7 @@ export default function Contact() {
 
   const handleSendEmail = async (e) => {
     e.preventDefault();
-    if (!contactForm.name || !contactForm.email || !contactForm.message || sending) return;
+    if (!contactForm.name || !contactForm.subject || !contactForm.email || !contactForm.message || sending) return;
 
     setSending(true);
     setStatus(null);
@@ -485,12 +485,12 @@ export default function Contact() {
 
                   <div>
                     <input
-                      type="email"
-                      name="email"
-                      aria-label="Your Email"
-                      value={contactForm.email}
+                      type="text"
+                      name="subject"
+                      aria-label="Subject"
+                      value={contactForm.subject}
                       onChange={handleContactChange}
-                      placeholder="Your Email"
+                      placeholder="Subject"
                       required
                       suppressHydrationWarning
                       className="premium-contact-input"
@@ -500,15 +500,18 @@ export default function Contact() {
 
                   <div>
                     <input
-                      type="text"
-                      name="subject"
-                      aria-label="Subject"
-                      value={contactForm.subject}
+                      type="email"
+                      name="email"
+                      aria-label="Your Email"
+                      value={contactForm.email}
                       onChange={handleContactChange}
-                      placeholder="Subject (optional)"
+                      placeholder="Your Email"
+                      required
+                      spellCheck={false}
+                      autoComplete="email"
                       suppressHydrationWarning
                       className="premium-contact-input"
-                      style={{ color: "#ffffff", caretColor: "#ffffff" }}
+                      style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff", caretColor: "#ffffff" }}
                     />
                   </div>
 
@@ -529,7 +532,7 @@ export default function Contact() {
 
                   <button
                     type="submit"
-                    disabled={sending || !contactForm.name || !contactForm.email || !contactForm.message}
+                    disabled={sending || !contactForm.name || !contactForm.subject || !contactForm.email || !contactForm.message}
                     className="premium-send-btn"
                   >
                     <svg
@@ -599,13 +602,19 @@ export default function Contact() {
       </div>
       <style>{`
         .premium-contact-input,
-        .premium-contact-textarea {
+        .premium-contact-input:focus,
+        .premium-contact-input:hover,
+        .premium-contact-textarea,
+        .premium-contact-textarea:focus,
+        .premium-contact-textarea:hover {
           color: #ffffff !important;
-          caret-color: #ffffff;
+          -webkit-text-fill-color: #ffffff !important;
+          caret-color: #ffffff !important;
         }
         .premium-contact-input::placeholder,
         .premium-contact-textarea::placeholder {
           color: rgba(255, 255, 255, 0.45) !important;
+          -webkit-text-fill-color: rgba(255, 255, 255, 0.45) !important;
         }
         .premium-contact-input:-webkit-autofill,
         .premium-contact-input:-webkit-autofill:hover,
